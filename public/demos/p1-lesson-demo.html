@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>高中教师教案_某重点中学2026-2027高一期中检测（脱敏示例）</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    padding: 12px 16px;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1f2937;
+    font-size: 9.4pt;
+    line-height: 1.54;
+    background: #ffffff;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .en {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  /* Cover / Top Dashboard */
+  .doc-header {
+    border-bottom: 2.5px solid #1e3a8a;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .doc-title {
+    font-size: 15.5pt;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 0 0 4px 0;
+    letter-spacing: 0.3px;
+  }
+
+  .doc-subtitle {
+    font-size: 9pt;
+    color: #475569;
+    margin: 0;
+  }
+
+  .diag-panel {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #1e3a8a;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    font-size: 8.8pt;
+    break-inside: avoid;
+  }
+
+  .diag-panel p {
+    margin: 2px 0;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: 600;
+    vertical-align: middle;
+    margin-right: 3px;
+  }
+
+  .b-navy  { background: #dbeafe; color: #1e3a8a; border: 1px solid #93c5fd; }
+  .b-red   { background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .b-amber { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+  .b-green { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+
+  /* Section Banner */
+  .passage-banner {
+    background: #1e3a8a;
+    color: #ffffff;
+    padding: 6px 10px;
+    border-radius: 4px 4px 0 0;
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    break-after: avoid;
+  }
+
+  .passage-banner h2 {
+    margin: 0;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+
+  .passage-banner .meta {
+    font-size: 8.5pt;
+    color: #dbeafe;
+  }
+
+  /* Strict 3:1 Row-by-Row Grid */
+  .grid-header {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    background: #eef2ff;
+    border: 1px solid #cbd5e1;
+    border-top: none;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #1e3a8a;
+    break-after: avoid;
+  }
+
+  .grid-header > div {
+    padding: 4px 8px;
+  }
+
+  .grid-header > div:first-child {
+    border-right: 1px solid #cbd5e1;
+  }
+
+  .grid-row {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    break-inside: avoid;
+  }
+
+  .col-left {
+    padding: 7px 10px;
+    border-right: 1px solid #cbd5e1;
+  }
+
+  .col-right {
+    padding: 7px 8px;
+    background: #fcfdff;
+    font-size: 8pt;
+    line-height: 1.44;
+  }
+
+  /* Alternating EN + ZH */
+  .p-tag {
+    display: inline-block;
+    background: #1e3a8a;
+    color: #fff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 3px;
+    margin-right: 5px;
+  }
+
+  .en-text {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.3pt;
+    color: #111827;
+    margin: 0 0 4px 0;
+    text-align: justify;
+  }
+
+  .zh-text {
+    font-size: 8.8pt;
+    color: #374151;
+    background: #f8fafc;
+    padding: 4px 7px;
+    border-radius: 3px;
+    margin: 0;
+  }
+
+  /* 3.0 视觉联动硬性规范：所有右侧注释词汇/短语均在原文中加清晰下划线 */
+  .u-note {
+    text-decoration: underline;
+    text-decoration-color: #1e3a8a;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .u-star {
+    text-decoration: underline;
+    text-decoration-color: #1e3a8a;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.8px;
+    font-weight: 600;
+  }
+
+  /* 挖空题括号规范（备用样式） */
+  .blank-ans {
+    color: #1d4ed8;
+    font-weight: 600;
+  }
+
+  /* Vocab notes inside right 25% */
+  .v-item {
+    margin-bottom: 5px;
+  }
+  .v-item:last-child {
+    margin-bottom: 0;
+  }
+  .v-word {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+  .v-star {
+    color: #b91c1c;
+    font-weight: 700;
+  }
+  .v-ipa {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #64748b;
+    font-size: 7.6pt;
+  }
+  .v-phr {
+    border-top: 1px dashed #cbd5e1;
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+
+  /* Module B: Question Analysis */
+  .mod-b-bar {
+    background: #f1f5f9;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 4px 10px;
+    font-size: 8.6pt;
+    font-weight: 700;
+    color: #1e3a8a;
+    break-after: avoid;
+  }
+
+  .q-card-green {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 3.5px solid #16a34a;
+    border-radius: 3px;
+    padding: 5px 8px;
+    margin-bottom: 5px;
+    font-size: 8.6pt;
+  }
+  .q-card-green:last-child { margin-bottom: 0; }
+
+  .q-card-red {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #b91c1c;
+    border-radius: 3px;
+    padding: 7px 9px;
+    margin-bottom: 6px;
+    font-size: 8.7pt;
+  }
+  .q-card-red:last-child { margin-bottom: 0; }
+
+  .q-stem {
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 3px;
+  }
+
+  .q-opts {
+    margin: 3px 0 5px 0;
+    padding-left: 12px;
+    color: #374151;
+    font-size: 8.4pt;
+  }
+
+  .q-box-title {
+    font-weight: 700;
+    color: #b91c1c;
+  }
+
+  .q-skill-title {
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+
+  .syntax-bracket {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: #fff;
+    border: 1px dashed #93c5fd;
+    padding: 3px 6px;
+    border-radius: 3px;
+    margin-top: 3px;
+    font-size: 8.3pt;
+    color: #1e293b;
+  }
+
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Essay box */
+  .essay-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 7px 9px;
+    margin: 4px 0;
+    font-size: 8.7pt;
+  }
+  .err-del {
+    color: #b91c1c;
+    text-decoration: line-through;
+    font-weight: 600;
+  }
+  .err-fix {
+    color: #15803d;
+    font-weight: 700;
+  }
+
+  @media print {
+    body { padding: 0; }
+    .passage-banner { margin-top: 10px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- 顶部标题与学情诊断看板 -->
+  <div class="doc-header">
+    <h1 class="doc-title">某重点中学 2026–2027 学年第一学期高一期中检测 · 一对一教师教案（脱敏示例）</h1>
+    <p class="doc-subtitle">教学模式：3:1 逐段对齐（左 75% 原文下划线联动与红绿灯破题 / 右 25% 考纲词频与熟词僻义）｜ 词库基准：本地 <code>reference/</code> 3500考纲 + 近5年真题词频 + 初中过滤表</p>
+  </div>
+
+  <div class="diag-panel">
+    <p><strong>【本次覆盖范围说明】</strong> 本教案严格依据已完整提供原题照片的部分编写：<strong>第二部分 阅读理解 A/B/C/D（第 21–35 题）</strong> ＋ <strong>第四部分 写作（单词拼写 66–70、汉译英 71–75、应用文写作 76）</strong>。（注：七选五第 36–40 题后半段、完形填空第 41–55 题及语法填空第 56–61 空因原卷页面未拍全，本版暂不展开。）</p>
+    <p><strong>【学生考情与错题红绿灯分层】</strong>
+      <span class="badge b-green">阅读绿灯（做对9题）</span>21, 22, 23, 25, 26, 28, 29, 31, 33（得 <strong>22.5 / 37.5 分</strong>）｜
+      <span class="badge b-red">阅读红灯（做错6题）</span><strong>24, 27, 30, 32, 34, 35</strong>（集中失分点：<strong>词义猜测跳脱宾语</strong>、<strong>正反半拼盘干扰项</strong>、<strong>态度词词义误判</strong>、<strong>代词跨段张冠李戴</strong>、<strong>主旨与局限性混淆</strong>）｜
+      <span class="badge b-red">写作红灯</span>单词拼写 <strong>66, 67, 69</strong>（仅得 2/5 分）；汉译英 <strong>71–75</strong> 介词搭配与从句结构错位；作文 <strong>76</strong> 要点单薄、拼写与时态疏漏。
+    </p>
+  </div>
+
+  <!-- ==================== 阅读理解 A 篇 ==================== -->
+  <div class="passage-banner">
+    <h2>阅读理解 A 篇 ｜ 乌得勒支大学学院（UCU）校园开放日指南</h2>
+    <span class="meta">原卷第 21–23 题 ｜ 学生全对（3/3 绿灯）</span>
+  </div>
+  <div class="grid-header">
+    <div>模块 A：逐段原文 + 地道中文翻译 &amp; 模块 B：题干解析与应试技巧（75%）</div>
+    <div>高考核心词汇 / 熟词僻义 / 短语（25%）</div>
+  </div>
+
+  <!-- A-P1 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">导语</span><strong>University College Utrecht (UCU) Open Day</strong><br/>We organize an Open Day on campus twice a year, in March and in November. On this day you can <span class="u-note">participate</span> in various <span class="u-note">sessions</span> such as <span class="u-note">presentations</span>, workshops and campus tours. The next Open Day is on 14 March. Please click the link below to <span class="u-note">sign up</span> and you’ll receive a <span class="u-note">reminder</span> when the <span class="u-note">registration system</span> opens.</p>
+      <p class="zh-text"><strong>译文：</strong>乌得勒支大学学院（UCU）开放日｜我校每年在三月和十一月各举办一次校园开放日。当天您可以参加宣讲会、专题工作坊及校园参观等丰富活动。下一届开放日定于 3 月 14 日。请点击下方链接报名，待注册系统开放时您将收到提醒。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">participate</span> <span class="v-ipa">/pɑːˈtɪsɪpeɪt/</span> <span class="badge b-navy">考纲</span><br/>v. 参加，参与（常接介词 in）</div>
+      <div class="v-item"><span class="v-word">session</span> <span class="v-ipa">/ˈseʃ(ə)n/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×2</span><br/>n. 一场活动，一节课，一段时间</div>
+      <div class="v-item"><span class="v-word">presentation</span> <span class="v-ipa">/ˌpreznˈteɪʃn/</span> <span class="badge b-navy">考纲</span><br/>n. 展示，宣讲会（动词 present）</div>
+      <div class="v-item"><span class="v-word">reminder</span> <span class="v-ipa">/rɪˈmaɪndə(r)/</span><br/>n. 提醒物，通知（动词 remind）</div>
+      <div class="v-phr"><strong>短语：</strong><code>sign up (for)</code> 报名参加；<code>registration system</code> 注册/报名系统</div>
+    </div>
+  </div>
+
+  <!-- A-P2 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">板块1</span><strong>General Presentation (10:00–10:45 &amp; 13:00–13:45)</strong><br/>A teacher and a student will give you information about <span class="u-note">what UCU has to offer</span> and help you decide whether UCU is the right choice for you. Topics to be discussed are: <span class="u-note">combining</span> <span class="u-note">academic</span> <span class="u-note">disciplines</span> <span class="u-note">with</span> the arts &amp; sciences program, <span class="u-note">curriculum</span> examples, opportunities for curriculum <span class="u-note">enrichment</span>, personal and academic support, etc.</p>
+      <p class="zh-text"><strong>译文：</strong><strong>综合宣讲会</strong>｜将由一名教师和一名学生向您介绍 UCU 的办学特色，帮助您判断本校是否适合自己。讨论议题包括：学术学科与文理项目的结合、课程实例、课程拓展机会以及个人与学业支持等。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">combine ... with ...</span> <span class="v-ipa">/kəmˈbaɪn/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×2</span><br/>vt. 使……与……结合</div>
+      <div class="v-item"><span class="v-word">academic</span> <span class="v-ipa">/ˌækəˈdemɪk/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>adj. 学术的，学业的 n. 学者</div>
+      <div class="v-item"><span class="v-word">discipline</span> <span class="v-ipa">/ˈdɪsəplɪn/</span> <span class="badge b-red">熟词僻义</span><br/>n. <strong>学科，科目</strong>（非仅“纪律”）</div>
+      <div class="v-item"><span class="v-word">curriculum</span> <span class="v-ipa">/kəˈrɪkjələm/</span> <span class="badge b-navy">考纲</span><br/>n. （学校全部）课程设置</div>
+      <div class="v-phr"><strong>短语：</strong><code>what UCU has to offer</code> UCU 能提供的资源；<code>enrichment</code> 丰富，拓展</div>
+    </div>
+  </div>
+
+  <!-- A-P3 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">板块2–3</span><strong>Campus Tour (11:00–11:45 &amp; 12:00–12:45 &amp; 14:00–14:45)</strong><br/>Two of our students will <span class="u-note">take you around</span> the campus, the academic buildings, and student <span class="u-note">residences</span>. During the tour you will get to know more about studying at UCU, student life and the social activities organized on our campus.<br/><strong>Curriculum Session (11:00–11:45 &amp; 14:00–14:45)</strong><br/>A teacher and a student talk about the <span class="u-note">multidisciplinary</span> curriculum. This <span class="u-note">small-scale</span> session takes place in a classroom and will answer all your questions about the courses and the <span class="u-note">study program</span>.</p>
+      <p class="zh-text"><strong>译文：</strong><strong>校园导览</strong>｜两位在校生将带您参观校园、教学楼及学生宿舍，深入了解在 UCU 的学习、校园生活及校内社交活动。<strong>课程专题会</strong>｜一名教师和一名学生将介绍跨学科课程体系。本场小型专题会在教室举行，为您解答所有关于课程与培养方案的疑问。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">residence</span> <span class="v-ipa">/ˈrezɪdəns/</span><br/>n. 住所，学生宿舍（resident 居民）</div>
+      <div class="v-item"><span class="v-word">multidisciplinary</span> <span class="v-ipa">/ˌmʌltidɪsəˈplɪnəri/</span><br/>adj. 跨学科的（multi- 多 + discipline 学科）</div>
+      <div class="v-item"><span class="v-word">small-scale</span> <span class="v-ipa">/ˌsmɔːl ˈskeɪl/</span><br/>adj. 小规模的，小型的</div>
+      <div class="v-phr"><strong>短语：</strong><code>take sb. around ...</code> 带某人参观；<code>study program</code> 学习/培养项目</div>
+    </div>
+  </div>
+
+  <!-- A-P4 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">板块4+地图</span><strong>Information Market: Meet our staff and students (10:00–15:30)</strong><br/>We’ve <span class="u-star">transformed</span> one of our academic buildings <span class="u-star">into</span> an information market. You can freely walk around the ground floor where you can talk to staff and students about topics like <span class="u-note">admissions</span> &amp; <span class="u-note">finance</span>, majors, community &amp; well-being, and life after UCU — whether that’s about <span class="u-star">securing</span> a position in a company, <span class="u-note">pursuing</span> graduate studies, or <span class="u-note">launching</span> startups.<br/><em>【导览图】① Welcome desk / General presentation / Cafe — Dining Hall ｜ ② Information Market — Locke Hall ｜ ③ Start campus tour — College Hall ｜ ④ Curriculum sessions — Voltaire Hall</em></p>
+      <p class="zh-text"><strong>译文：</strong><strong>信息集市</strong>｜我们将一栋教学楼改造为信息集市。您可在一楼自由漫步，与师生交流招生与资助、专业选择、社区与身心健康，以及毕业后发展（如入职企业、攻读研究生或创办初创企业）等话题。<em>【导览图】① 餐厅（迎新台/综合宣讲/咖啡厅）｜ ② 洛克大厅（信息集市）｜ ③ 学院大厅（校园游起点）｜ ④ 伏尔泰大厅（课程专题会）</em></p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">transform ... into ...</span> <span class="v-ipa">/trænsˈfɔːm/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>v. 把……改造成，使改观</div>
+      <div class="v-item"><span class="v-word">admission</span> <span class="v-ipa">/ədˈmɪʃ(ə)n/</span> <span class="badge b-navy">考纲</span><br/>n. 招生，准入；承认</div>
+      <div class="v-item"><span class="v-word">finance</span> <span class="v-ipa">/ˈfaɪnæns/</span> <span class="badge b-navy">考纲</span><br/>n. 资助，财务，金融</div>
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">secure</span> <span class="v-ipa">/sɪˈkjʊə(r)/</span> <span class="badge b-navy">考纲</span> <span class="badge b-red">熟词僻义</span><br/>v. <strong>稳妥获得、拿到（职位/合同）</strong>（非“安全的”）</div>
+      <div class="v-item"><span class="v-word">pursue</span> <span class="v-ipa">/pəˈsjuː/</span><br/>v. 追求，攻读（graduate studies 研究生学业）</div>
+      <div class="v-item"><span class="v-word">launch</span> <span class="v-ipa">/lɔːntʃ/</span><br/>v. 创办，发起（startups 初创公司）</div>
+    </div>
+  </div>
+
+  <!-- A Module B -->
+  <div class="mod-b-bar">模块 B：题干解析与高考应试技巧（红绿灯分层核对）</div>
+  <div class="grid-row">
+    <div class="col-left">
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>21. 答案 C</strong>（核心考点核对：导语尾句 <code>click the link below to sign up and you'll receive a reminder</code> 同义替换为 <code><span class="u-note">Registering</span> for a reminder</code>，<code>sign up</code> ↔ <code>register</code>。）
+      </div>
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>22. 答案 D</strong>（核心考点核对：两场活动交叉信息定位——General Presentation 含 <code>curriculum examples / enrichment</code>，Curriculum Session 含 <code>courses and the study program</code>，共同指向 <code>Curriculum planning</code>。）
+      </div>
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>23. 答案 B</strong>（核心考点核对：题干 <code>Where can visitors <span class="u-star">obtain</span> information on careers?</code> 双点映射——Information Market 介绍 <code>life after UCU / securing a position</code>（即 <code>careers</code>），结合导览图 <code>② Information Market → Locke Hall</code>，选 B。）
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">obtain</span> <span class="v-ipa">/əbˈteɪn/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×3</span><br/>vt. 获得，取得（第23题题干核心词）</div>
+      <div class="v-item"><span class="v-word">register</span> <span class="v-ipa">/ˈredʒɪstə(r)/</span> <span class="badge b-navy">考纲</span><br/>v. 登记，注册（= sign up）</div>
+    </div>
+  </div>
+
+  <!-- ==================== 阅读理解 B 篇 ==================== -->
+  <div class="passage-banner">
+    <h2>阅读理解 B 篇 ｜ 37 岁斩获菲尔兹奖：数学家邓煜的抉择与坚守</h2>
+    <span class="meta">原卷第 24–27 题 ｜ 学生错 24、27（2/4）</span>
+  </div>
+  <div class="grid-header">
+    <div>模块 A：逐段原文 + 地道中文翻译 &amp; 模块 B：题干解析与应试技巧（75%）</div>
+    <div>高考核心词汇 / 熟词僻义 / 短语（25%）</div>
+  </div>
+
+  <!-- B-P1 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第1段</span>At 37, Yu Deng was <span class="u-note">awarded</span> the Fields Medal, the highest honour in mathematics, for his <span class="u-note">breakthrough</span> work on complex mathematical equations (方程式). <span class="u-note">Behind this achievement lies</span> a long journey of tough choices and <span class="u-note">continuous</span> efforts.</p>
+      <p class="zh-text"><strong>译文：</strong>37 岁时，邓煜因在复杂数学方程领域的突破性研究获颁数学界最高荣誉——菲尔兹奖。这一辉煌成就背后，是一段充满艰难抉择与不懈努力的漫长征程。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">award</span> <span class="v-ipa">/əˈwɔːd/</span> <span class="badge b-navy">考纲</span><br/>vt. 授予，颁发 n. 奖项</div>
+      <div class="v-item"><span class="v-word">breakthrough</span> <span class="v-ipa">/ˈbreɪkθruː/</span> <span class="badge b-navy">考纲</span><br/>n. 重大进展，突破</div>
+      <div class="v-item"><span class="v-word">continuous</span> <span class="v-ipa">/kənˈtɪnjuəs/</span><br/>adj. 持续的，连续不断的</div>
+      <div class="v-phr"><strong>句法：</strong><code>Behind this achievement lies...</code> 方位介词短语置句首引起<strong>完全倒装</strong>。</div>
+    </div>
+  </div>
+
+  <!-- B-P2 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第2段</span>As a young boy, Deng was crazy about Go, also known as Weiqi, spending nearly all his spare time solving puzzles and exploring <span class="u-note">strategies</span> with black-and-white stones. However, he failed the national Go qualifying competition in Grade 7. Instead of feeling <span class="u-star">discouraged</span>, he <span class="u-star">weighed</span> his <span class="u-note">strengths</span> and future development and made a decision. He said, “There was a choice. Either Go or math. Since I lost, I decided to move my focus to math.”</p>
+      <p class="zh-text"><strong>译文：</strong>少年时期，邓煜痴迷围棋，几乎把所有业余时间都用来解棋局、用黑白棋子钻研策略。然而七年级时，他在全国围棋定段/选拔赛中失利。他没有因此气馁，而是认真权衡了自己的优势与未来发展，做出了决定：“当时面临选择，要么围棋，要么数学。既然输了，我决定把重心转向数学。”</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">strategy</span> <span class="v-ipa">/ˈstrætədʒi/</span> <span class="badge b-amber">真题×2</span><br/>n. 策略，战略（复数 strategies）</div>
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">discourage</span> <span class="v-ipa">/dɪsˈkʌrɪdʒ/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>vt. 使气馁（feeling discouraged 感到灰心）</div>
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">weigh</span> <span class="v-ipa">/weɪ/</span> <span class="badge b-navy">考纲</span> <span class="badge b-red">熟词僻义</span><br/>v. <strong>权衡，仔细斟酌</strong>（非“称体重”）</div>
+      <div class="v-item"><span class="v-word">strength</span> <span class="v-ipa">/streŋθ/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×2</span><br/>n. <strong>优势，长处</strong>（常作复数；反义 weakness）</div>
+    </div>
+  </div>
+
+  <!-- B-P3 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第3段</span>Deng’s road to mathematical success was never smooth. In 2005, he won a gold medal in China’s national math winter camp but failed to get into the national team for the International Mathematical Olympiad (IMO). Still, his focus and <span class="u-note">ambition</span> never <span class="u-note">weakened</span>. He kept practising and made <span class="u-note">steady</span> progress. “I really wanted to win,” he said. The following year he <span class="u-note">did more than</span> <span class="u-note">make the team</span>. He won a gold medal.</p>
+      <p class="zh-text"><strong>译文：</strong>邓煜的数学成才之路并非一帆风顺。2005 年，他在全国数学冬令营中摘得金牌，却未能入选国际数学奥林匹克竞赛（IMO）国家队。但他的专注与抱负从未削弱，坚持训练并稳步提升。“我真的很想赢，”他说。次年他不仅成功入队，还一举夺得金牌。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">ambition</span> <span class="v-ipa">/æmˈbɪʃ(ə)n/</span> <span class="badge b-navy">考纲</span><br/>n. 抱负，志向，雄心（adj. ambitious）</div>
+      <div class="v-item"><span class="v-word">weaken</span> <span class="v-ipa">/ˈwiːkən/</span><br/>v. 削弱，减弱（weak + -en 动词后缀）</div>
+      <div class="v-item"><span class="v-word">steady</span> <span class="v-ipa">/ˈstedɪ/</span> <span class="badge b-navy">考纲</span><br/>adj. 稳步的，平稳的</div>
+      <div class="v-phr"><strong>短语：</strong><code>make the team</code> 成功入队（熟词 make“达到、入选”）；<code>did more than ...</code> 不仅仅……</div>
+    </div>
+  </div>
+
+  <!-- B-P4 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第4段</span>He completed his <span class="u-note">undergraduate</span> studies at the Massachusetts Institute of Technology (MIT) and received further training at Princeton University. Years later, another difficulty appeared: he could not <span class="u-note">land</span> his ideal job after finishing his post-doctoral programme. Though stressed and <span class="u-note">anxious</span>, he refused to <span class="u-star">abandon</span> his dream. Finally, an offer from the University of Southern California arrived in 2018, opening a new chapter for his career.</p>
+      <p class="zh-text"><strong>译文：</strong>他在麻省理工学院完成本科学习，并在普林斯顿大学深造。多年后，新的困境接踵而至：博士后项目结业后他未能找到理想教职。尽管压力重重、倍感焦虑，他依然拒绝放弃梦想。最终，南加州大学的聘书在 2018 年如期而至，开启了他职业生涯的新篇章。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">undergraduate</span> <span class="v-ipa">/ˌʌndəˈɡrædʒuət/</span><br/>adj. 本科的 n. 本科生</div>
+      <div class="v-item"><span class="v-word">land</span> <span class="v-ipa">/lænd/</span> <span class="badge b-navy">考纲</span> <span class="badge b-red">熟词僻义</span><br/>v. <strong>成功谋得（工作/合同）</strong>（land an ideal job）</div>
+      <div class="v-item"><span class="v-word">anxious</span> <span class="v-ipa">/ˈæŋkʃəs/</span> <span class="badge b-navy">考纲</span><br/>adj. 焦虑的，忧虑的（n. anxiety）</div>
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">abandon</span> <span class="v-ipa">/əˈbændən/</span> <span class="badge b-navy">考纲</span><br/>vt. 放弃，抛弃（= give up）</div>
+    </div>
+  </div>
+
+  <!-- B-P5 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第5段</span>Today, Deng focuses on partial differential equations. He often gets his best ideas when alone in open spaces — on hikes, near the ocean. He finds a similar feeling in the Tang poetry he loves. “It’s a lonely kind of <span class="u-note">atmosphere</span>,” he said of one line. Of another, “I like the view. By yourself, hearing these sounds, looking at the sky, <span class="u-note">seeing the sky reflected in the river</span>... Everything is by yourself. You stand there and think.”</p>
+      <p class="zh-text"><strong>译文：</strong>如今，邓煜专注于偏微分方程研究。他常常在独自置身开阔之地——徒步山间或海边时迸发最佳灵感。他在钟爱的唐诗中也能寻得相似意境。“那是一种孤寂的氛围，”他谈及一句诗时说道；谈及另一句时则说：“我喜欢那样的画面：独处其间，耳听声响，仰望长空，看天光倒映江面……万物唯你独自面对，你立于天地间沉思。”</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">atmosphere</span> <span class="v-ipa">/ˈætməsfɪə(r)/</span> <span class="badge b-navy">考纲</span><br/>n. 氛围，意境；大气层</div>
+      <div class="v-item"><span class="v-word">reflect</span> <span class="v-ipa">/rɪˈflekt/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×2</span><br/>vt. 倒映，反射；反思（be reflected in）</div>
+      <div class="v-phr"><strong>句法：</strong><code>seeing the sky reflected in the river</code>（see + 宾语 + 过去分词作宾补，表被动“被倒映”）</div>
+    </div>
+  </div>
+
+  <!-- B Module B -->
+  <div class="mod-b-bar">模块 B：题干解析与高考应试技巧（红绿灯分层精讲）</div>
+  <div class="grid-row">
+    <div class="col-left">
+      <!-- Q24 RED -->
+      <div class="q-card-red">
+        <div class="q-stem"><span class="badge b-red">红灯 · 错题（学生选 B → 正解 C）</span>24. What does the underlined word “weighed” in Paragraph 2 probably mean?（第 2 段划线词“weighed”最可能是什么意思？）</div>
+        <div class="q-opts">
+          A. Measured the weight.（测量了重量。）&nbsp;&nbsp; B. Changed the direction.（改变了方向。）<br/>
+          <strong>C. <span class="u-note">Considered</span> carefully.（认真权衡/仔细考虑。）</strong>&nbsp;&nbsp; D. Doubted deeply.（深深怀疑。）
+        </div>
+        <p style="margin:3px 0;"><span class="q-box-title">【错因解剖】</span>学生误选 <strong>B</strong>，是因为看到了后一句 <code>I decided to move my focus to math</code>（把重心转向数学），把<strong>“最终改变方向的行动结果”</strong>倒推投射到了动词 <code>weighed</code> 上，忽略了 <code>weighed</code> 后紧跟的宾语是 <code>his strengths and future development</code>（自身优势与未来发展），“改变发展”语义完全不通！</p>
+        <p style="margin:3px 0;"><span class="q-skill-title">【应试技巧】</span><strong>动宾搭配法破解词义猜测</strong>：遇到熟词僻义词先看宾语。<code>weighed</code> + <code>his strengths and future development</code> + <code>and made a decision</code>（先“权衡利弊”再“做决定”），形成“思考 → 决策”的先后动作链，精准对应 <code>Considered carefully</code>。A 项 <code>Measured the weight</code> 属字面义直译陷阱。</p>
+      </div>
+      <!-- Q25 GREEN -->
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>25. 答案 D</strong>（核心考点核对：第 3 段明确写出 <code>In 2005, he won a gold medal in China's national math winter camp</code>，A 项为次年 2006 年事件，张冠李戴。）
+      </div>
+      <!-- Q26 GREEN -->
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>26. 答案 A</strong>（核心考点核对：第 5 段由 <code>when alone in open spaces</code> 引出唐诗意境与 <code>Everything is by yourself</code>，说明他享受独处思考。）
+      </div>
+      <!-- Q27 RED -->
+      <div class="q-card-red">
+        <div class="q-stem"><span class="badge b-red">红灯 · 错题（学生选 C → 正解 D）</span>27. Which of the following best describes Deng?（以下哪项最能描述邓煜的品质？）</div>
+        <div class="q-opts">
+          A. Humorous and <span class="u-note">outgoing</span>.（幽默且外向。）&nbsp;&nbsp; B. Positive and dependent.（积极但依赖他人。）<br/>
+          C. Talented and easily satisfied.（有天赋且容易满足。）&nbsp;&nbsp; <strong>D. <span class="u-note">Determined</span> and hard-working.（意志坚定且勤奋努力。）</strong>
+        </div>
+        <p style="margin:3px 0;"><span class="q-box-title">【错因解剖】</span>学生误选 <strong>C</strong>，踩中了高考人物性格题最典型的<strong>“半对半错拼盘坑”</strong>：看到他 37 岁拿菲尔兹奖、数学冬令营/IMO 拿金牌，便认同前半句 <code>Talented</code>（有天赋），却漏审了后半句 <code>easily satisfied</code>（容易满足）——这与第 3 段“落选后仍不停练习”、第 4 段“博士后求职受挫仍不放弃”完全相悖！</p>
+        <p style="margin:3px 0;"><span class="q-skill-title">【应试技巧】</span><strong>双形容词选项必须“全真核验”</strong>：第 3 段 <code>focus and ambition never weakened / kept practising</code> + 第 4 段 <code>refused to abandon his dream</code> 直接对应 <code>Determined</code>（坚定）和 <code>hard-working</code>（勤奋）；B 项 <code>dependent</code> 与第 5 段 <code>by yourself</code> 矛盾。</p>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">consider</span> <span class="v-ipa">/kənˈsɪdə(r)/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×3</span><br/>vt. 考虑，权衡（= weigh）</div>
+      <div class="v-item"><span class="v-word">determined</span> <span class="v-ipa">/dɪˈtɜːmɪnd/</span> <span class="badge b-navy">考纲</span><br/>adj. 坚定的，有决心的（名词见第69题 <code>determination</code>）</div>
+      <div class="v-item"><span class="v-word">outgoing</span> <span class="v-ipa">/ˈaʊtɡəʊɪŋ/</span> <span class="badge b-navy">考纲</span><br/>adj. 外向的，开朗的</div>
+    </div>
+  </div>
+
+  <!-- ==================== 阅读理解 C 篇 ==================== -->
+  <div class="passage-banner page-break">
+    <h2>阅读理解 C 篇 ｜ 户外课堂日：把童年和游戏还给校园</h2>
+    <span class="meta">原卷第 28–31 题 ｜ 学生错 30（3/4）</span>
+  </div>
+  <div class="grid-header">
+    <div>模块 A：逐段原文 + 地道中文翻译 &amp; 模块 B：题干解析与应试技巧（75%）</div>
+    <div>高考核心词汇 / 熟词僻义 / 短语（25%）</div>
+  </div>
+
+  <!-- C-P1 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第1段</span>“The failure to play is now a serious <span class="u-note">issue</span> and it <span class="u-note">calls for</span> action for change,” says Sir Ken Robinson, a leading expert in education, creativity and human development. This is the <span class="u-note">driving force</span> behind Outdoor Classroom Day — a global teacher-led <span class="u-note">campaign</span>, supported by Dirt is Good, a company producing daily chemical products.</p>
+      <p class="zh-text"><strong>译文：</strong>“缺乏游戏时间如今已是一个严峻问题，亟须采取行动加以改变，”教育、创造力与人类发展领域的权威专家肯·罗宾逊爵士指出。这正是“户外课堂日”背后的驱动力——这是一项由全球教师主导、日化品牌“奥妙（Dirt is Good）”支持的全球公益活动。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">issue</span> <span class="v-ipa">/ˈɪʃuː/</span> <span class="badge b-amber">真题×2</span><br/>n. 重要议题，问题</div>
+      <div class="v-item"><span class="v-word">campaign</span> <span class="v-ipa">/kæmˈpeɪn/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×4</span><br/>n. 社会运动，大型活动</div>
+      <div class="v-phr"><strong>短语：</strong><code>call for</code> 呼吁，要求；<code>driving force</code> 驱动力，推动力量</div>
+    </div>
+  </div>
+
+  <!-- C-P2 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第2段</span>Outdoor Classroom Day, taking place on 17th May and 1st November this year, <span class="u-note">will see</span> schools around the world <span class="u-note">swap</span> the inside for the outside and take learning into the playground and beyond to make playtime a key part of the school day. This might <span class="u-note">involve</span> using natural objects like stones to do sums, or going on an insect hunt to encourage <span class="u-note">curiosity</span>. By now, Outdoor Classroom Day has grown from a grassroots movement to a global campaign that is expected to <span class="u-star">benefit</span> five million children and over 40,000 schools from all around the world in 2018.</p>
+      <p class="zh-text"><strong>译文：</strong>今年的“户外课堂日”分别在 5 月 17 日和 11 月 1 日举行，届时世界各地的学校将把课堂从室内搬到室外，把学习带到操场及更广阔的天地，让游戏时间成为校园生活的核心部分。活动可能包括用石头等自然物品学算术，或开展寻虫探索以激发好奇心。迄今为止，该活动已从草根倡议发展为全球运动，预计到 2018 年将惠及全球 500 万儿童及逾 4 万所学校。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">swap</span> <span class="v-ipa">/swɒp/</span> <span class="badge b-navy">考纲</span><br/>v. 交换，把……换成（swap A for B）</div>
+      <div class="v-item"><span class="v-word">involve</span> <span class="v-ipa">/ɪnˈvɒlv/</span> <span class="badge b-amber">真题×1</span><br/>vt. 包含，涉及（involve doing）</div>
+      <div class="v-item"><span class="v-word">curiosity</span> <span class="v-ipa">/ˌkjʊəriˈɒsəti/</span> <span class="badge b-amber">真题×1</span><br/>n. 好奇心（adj. curious）</div>
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">benefit</span> <span class="v-ipa">/ˈbenɪfɪt/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×6</span><br/>vt. 使受益 n. 益处（adj. beneficial）</div>
+      <div class="v-phr"><strong>熟词拟人：</strong><code>year will see schools...</code> <code>see</code> 表“见证，经历”。</div>
+    </div>
+  </div>
+
+  <!-- C-P3 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第3段</span>This is helping to change the <span class="u-note">trend</span> that sees many schools selling up or building on their playgrounds and <span class="u-note">cutting back on</span> playtime to <span class="u-note">make more room for</span> academic studies, while at home children’s lives are increasingly filled with organized activities <span class="u-note">intended</span> to help them learn. Today globally 61% of parents <span class="u-note">surveyed</span> in the Dirt is Good Qualitative Study said that children don’t know how to play without using technology.</p>
+      <p class="zh-text"><strong>译文：</strong>这正助力扭转当前的不良趋势：许多学校纷纷出售操场或占用操场盖楼，削减游戏时间以给学业腾出更多空间；与此同时，孩子在家的生活也被越来越多旨在促学的有组织活动填满。如今，一项定性调查显示，全球 61% 的受访家长表示孩子离开电子设备就不会玩耍了。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">trend</span> <span class="v-ipa">/trend/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>n. 趋势，风气</div>
+      <div class="v-item"><span class="v-word">intend</span> <span class="v-ipa">/ɪnˈtend/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>vt. 打算，旨在（intended to 过去分词作后置定语）</div>
+      <div class="v-item"><span class="v-word">survey</span> <span class="v-ipa">/ˈsɜːveɪ/</span><br/>vt. 调查，访问 n. 民意调查</div>
+      <div class="v-phr"><strong>短语：</strong><code>cut back on</code> 削减，缩减；<code>make room for</code> 为……腾出空间</div>
+    </div>
+  </div>
+
+  <!-- C-P4 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第4段</span>Outdoor Classroom Day is making playing time happen, with 22% of <span class="u-star">participating</span> schools having increased their playtime since joining the campaign. 93% of teachers surveyed saw improvements in children’s creativity after playing outside, and 97% believe that time outdoors is necessary for children to <span class="u-note">reach their full potential</span>.</p>
+      <p class="zh-text"><strong>译文：</strong>“户外课堂日”正让游戏时间真正落地：自加入该活动以来，22% 的参与学校增加了课间游戏时长；93% 的受访教师观察到孩子户外玩耍后创造力有所提升，97% 的教师认为户外时光对孩子充分发掘潜能至关重要。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">participate</span> <span class="v-ipa">/pɑːˈtɪsɪpeɪt/</span> <span class="badge b-navy">考纲</span><br/>vi. 参与（participating schools 参与学校；n. participant 参与者）</div>
+      <div class="v-item"><span class="v-word">potential</span> <span class="v-ipa">/pəˈtenʃ(ə)l/</span> <span class="badge b-navy">考纲</span><br/>n. 潜力，潜能 adj. 潜在的</div>
+      <div class="v-phr"><strong>短语：</strong><code>reach one's full potential</code> 充分发挥某人的潜能</div>
+    </div>
+  </div>
+
+  <!-- C-P5 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第5段</span>Scientific studies show that real play — the active, physical, self-directed play — is <span class="u-note">essential</span> for children to develop key life skills that are not taught elsewhere. Few would <span class="u-note">question</span> the value of developing creativity, leadership, <span class="u-note">resourcefulness</span>, and curiosity.</p>
+      <p class="zh-text"><strong>译文：</strong>科学研究表明，真正意义上的游戏——即积极、耗体能且自主主导的游戏——对孩子培养课堂之外习得的关键生活技能至关重要。几乎没有人会质疑培养创造力、领导力、随机应变能力及好奇心的价值。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">essential</span> <span class="v-ipa">/ɪˈsenʃ(ə)l/</span><br/>adj. 必不可少的，极其重要的</div>
+      <div class="v-item"><span class="v-word">question</span> <span class="v-ipa">/ˈkwestʃən/</span> <span class="badge b-navy">考纲</span> <span class="badge b-red">熟词僻义</span><br/>vt. <strong>质疑，对……提出怀疑</strong>（Few would question... 几乎无人质疑）</div>
+      <div class="v-item"><span class="v-word">resourcefulness</span> <span class="v-ipa">/rɪˈsɔːsflnəs/</span><br/>n. 足智多谋，随机应变能力</div>
+    </div>
+  </div>
+
+  <!-- C Module B -->
+  <div class="mod-b-bar">模块 B：题干解析与高考应试技巧（红绿灯分层精讲）</div>
+  <div class="grid-row">
+    <div class="col-left">
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>28. 答案 C</strong>（核心考点核对：第 2 段 <code>using natural objects like stones to do sums, or going on an insect hunt</code> 同义替换为 <code>Learn and play by using natural things outside</code>。）
+      </div>
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>29. 答案 B</strong>（核心考点核对：第 3 段指出学校削减游戏时间让位于学业、家长用学习型活动填满生活，高度概括为大人们忽视了游戏的重要性。）
+      </div>
+      <!-- Q30 RED -->
+      <div class="q-card-red">
+        <div class="q-stem"><span class="badge b-red">红灯 · 错题（学生选 A → 正解 D）</span>30. What’s the school teachers’ attitude towards the campaign?（学校教师对该项活动的态度是什么？）</div>
+        <div class="q-opts">
+          A. <span class="u-note">Opposed</span>.（反对的。）&nbsp;&nbsp; B. Uncaring.（漠不关心的。）&nbsp;&nbsp; C. <span class="u-note">Enthusiastic</span>.（狂热的/极度热情的。）&nbsp;&nbsp; <strong>D. <span class="u-star">Favourable</span>.（赞成的，支持的。）</strong>
+        </div>
+        <p style="margin:3px 0;"><span class="q-box-title">【错因解剖】</span>学生误选 <strong>A</strong>，并在订正时红笔写下 <code>favourite</code>，说明核心卡点是<strong>态度高频词生疏</strong>：既未识别 <code>Opposed</code>（oppose“反对”的形容词，意为“反对的”），也把 <code>Favourable</code> 误以为只有 <code>favourite</code>（“最喜爱的”）的意思，从而在 93% 和 97% 的高度肯定数据面前选反了极性！</p>
+        <p style="margin:3px 0;"><span class="q-skill-title">【应试技巧】</span><strong>观点态度题先判正负极性，再辨程度</strong>：第 4 段 <code>93% of teachers surveyed saw improvements... and 97% believe that time outdoors is necessary</code> 明确为强正向态度，先秒杀负向词 <code>Opposed</code>（反对）和中性词 <code>Uncaring</code>（冷漠）。高频考纲态度词组：<code>favourable / supportive / approving</code>（赞成支持）vs <code>opposed / critical / skeptical</code>（反对质疑）。</p>
+      </div>
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>31. 答案 A</strong>（核心考点核对：全文围绕“户外课堂日”这一全球活动的缘起、内容、社会背景与积极成效展开，主旨为 <code>introduces a global campaign</code>。）
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">oppose</span> <span class="v-ipa">/əˈpəʊz/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>vt. 反对，抵制（adj. opposed）</div>
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">favourable</span> <span class="v-ipa">/ˈfeɪvərəb(ə)l/</span> <span class="badge b-navy">考纲派生</span><br/>adj. <strong>赞成的，支持的，有利的</strong>（第30题正解词！）</div>
+      <div class="v-item"><span class="v-word">enthusiastic</span> <span class="v-ipa">/ɪnˌθjuːziˈæstɪk/</span> <span class="badge b-navy">考纲</span><br/>adj. 热情的，热心的</div>
+    </div>
+  </div>
+
+  <!-- ==================== 阅读理解 D 篇 ==================== -->
+  <div class="passage-banner page-break">
+    <h2>阅读理解 D 篇 ｜ 热带昆虫首当其冲：全球变暖的生态预警</h2>
+    <span class="meta">原卷第 32–35 题 ｜ 学生错 32、34、35（1/4，重灾区）</span>
+  </div>
+  <div class="grid-header">
+    <div>模块 A：逐段原文 + 地道中文翻译 &amp; 模块 B：题干解析与应试技巧（75%）</div>
+    <div>高考核心词汇 / 熟词僻义 / 短语（25%）</div>
+  </div>
+
+  <!-- D-P1 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第1段</span>It is quite clear to me, based on my research, that tropical (热带的) insects <span class="u-note">rather than</span> polar bears could be among the first <span class="u-note">species</span> to become <span class="u-star">extinct</span> as a result of global warming.</p>
+      <p class="zh-text"><strong>译文：</strong>根据我的研究可以十分明确地看出，由于全球变暖，首批灭绝的物种很可能是热带昆虫，而非北极熊。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">species</span> <span class="v-ipa">/ˈspiːʃiːz/</span> <span class="badge b-amber">真题×18</span><br/>n. 物种（单复数同形！五年真题最高频非初中词）</div>
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">extinct</span> <span class="v-ipa">/ɪkˈstɪŋkt/</span> <span class="badge b-amber">真题×1</span><br/>adj. 灭绝的，绝种的（n. extinction）</div>
+      <div class="v-phr"><strong>短语：</strong><code>rather than</code> 而不是（连接对比对象，决定谓语单复数随前者）</div>
+    </div>
+  </div>
+
+  <!-- D-P2 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第2段</span>Insects in the tropics are already living at the <span class="u-note">limit</span> of their temperature range and any further increases could quickly <span class="u-note">kill them off</span>. <u>This</u> would be a major disaster for tropical <span class="u-note">habitats</span>, which <span class="u-note">rely on</span> insects for everything from pollination (授粉) to waste disposal (处理). We have found that a rise in average temperatures in the tropics of just 1°C or 2°C could be enough to <span class="u-note">bring about</span> a significant and harmful effect on the survival of a wide variety of important insects. Fitness levels most likely <span class="u-star">decline</span> quickly and there may not be much we can do about it.</p>
+      <p class="zh-text"><strong>译文：</strong>热带昆虫本就生存在其耐温极限的边缘，气温的任何进一步升高都可能迅速导致它们大批死亡。<u>这</u>对热带栖息地而言将是一场重大灾难，因为这些栖息地从授粉到废物分解无不依赖昆虫。我们发现，热带地区平均气温仅上升 1°C 或 2°C，就足以对众多重要昆虫的生存产生显著的负面影响。它们的适应能力极可能迅速下降，对此我们或许束手无策。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">limit</span> <span class="v-ipa">/ˈlɪmɪt/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×7</span><br/>n. 极限，限度 vt. 限制</div>
+      <div class="v-item"><span class="v-word">habitat</span> <span class="v-ipa">/ˈhæbɪtæt/</span> <span class="badge b-amber">真题×8</span><br/>n. （动植物）栖息地</div>
+      <div class="v-item"><span class="v-word">rely on</span> <span class="v-ipa">/rɪˈlaɪ/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>v. 依赖，依靠（= depend on）</div>
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">decline</span> <span class="v-ipa">/dɪˈklaɪn/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×2</span> <span class="badge b-red">熟词僻义</span><br/>vi./n. <strong>下降，衰退</strong>；vt. 婉拒（邀请）</div>
+      <div class="v-phr"><strong>短语：</strong><code>kill ... off</code> 使……大批死亡/灭绝；<code>bring about</code> 引起，导致</div>
+    </div>
+  </div>
+
+  <!-- D-P3 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第3段</span>Many tropical species can only accept a narrow <span class="u-note">range</span> of temperatures because the climate they experience is pretty steady throughout the year. Now our study shows that they will be harmed by rising temperatures more than species in cold climates. Unfortunately, the tropics also <span class="u-note">hold</span> the large <span class="u-note">majority</span> of species on the planet.</p>
+      <p class="zh-text"><strong>译文：</strong>许多热带物种只能适应很窄的温度区间，因为它们常年所处的气候相当稳定。如今我们的研究表明，与寒带物种相比，它们更容易受到气温升高的伤害。不幸的是，地球上绝大多数物种恰恰栖息在热带地区。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">range</span> <span class="v-ipa">/reɪndʒ/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>n. 范围，区间（a narrow range of 窄范围的）</div>
+      <div class="v-item"><span class="v-word">majority</span> <span class="v-ipa">/məˈdʒɒrəti/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×2</span><br/>n. 大多数（the large majority of 绝大多数）</div>
+      <div class="v-item"><span class="v-word">hold</span> <span class="v-ipa">/həʊld/</span> <span class="badge b-navy">考纲</span> <span class="badge b-red">熟词僻义</span><br/>vt. <strong>容纳，拥有（数量）</strong></div>
+    </div>
+  </div>
+
+  <!-- D-P4 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第4段</span>We used daily and monthly global temperatures from the 50-year period between 1950 and 2000 and <span class="u-note">compared</span> them <span class="u-note">against</span> data showing the “fitness levels” of different species. “Fitness” was <span class="u-note">determined</span> by <span class="u-note">indicators</span> such as population growth rates and physical performance for different creatures.</p>
+      <p class="zh-text"><strong>译文：</strong>我们采用了 1950 至 2000 年这 50 年间的全球日均与月均气温数据，并将其与反映不同物种“适应度水平”的数据进行比对。所谓“适应度”，由种群增长率和不同生物的体能表现等指标来界定。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">compare ... against ...</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×2</span><br/>把……与……作比较（= compare with）</div>
+      <div class="v-item"><span class="v-word">determine</span> <span class="v-ipa">/dɪˈtɜːmɪn/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×2</span><br/>vt. 决定，测定（被动语态 was determined by）</div>
+      <div class="v-item"><span class="v-word">indicator</span> <span class="v-ipa">/ˈɪndɪkeɪtə(r)/</span><br/>n. 指标，指示物（indicate 表明）</div>
+    </div>
+  </div>
+
+  <!-- D-P5 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第5段</span>We found that even moving into the <span class="u-note">shade</span> did not help the insects. The direct effects of climate change on the organisms (生物体) we studied appear to depend a lot more on the organisms’ <span class="u-note">flexibility</span> than on the <span class="u-note">amount</span> of warming in the area where they lived.</p>
+      <p class="zh-text"><strong>译文：</strong>我们发现，哪怕躲进阴凉处也帮不了这些昆虫。气候变化对我们所研究生物体的直接影响，似乎更多取决于生物体自身的适应灵活性，而非其栖息地的升温幅度。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">shade</span> <span class="v-ipa">/ʃeɪd/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>n. 阴凉处，树荫</div>
+      <div class="v-item"><span class="v-word">flexibility</span> <span class="v-ipa">/ˌfleksəˈbɪləti/</span> <span class="badge b-amber">真题×1</span><br/>n. 适应灵活性，柔韧性（adj. flexible）</div>
+      <div class="v-item"><span class="v-word">amount</span> <span class="v-ipa">/əˈmaʊnt/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×5</span><br/>n. 数量，幅度（the amount of warming 升温幅度）</div>
+    </div>
+  </div>
+
+  <!-- D-P6 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p class="en-text"><span class="p-tag">第6段</span>As well as the danger for insects, the research <span class="u-star">confirms</span> that there will be other <span class="u-note">consequences</span> of global warming that could also have a serious <span class="u-note">impact</span> on tropical regions, particularly on food crops. Our research focused only on the impact of changes in temperature, but warming also will change rainfall <span class="u-note">patterns</span>. These changes could be more important for many tropical organisms, such as plants, but they are harder to predict.</p>
+      <p class="zh-text"><strong>译文：</strong>除了给昆虫带来的危机，该研究证实全球变暖还将引发其他后果，对热带地区——尤其是粮食作物——造成严重冲击。我们的研究仅聚焦于气温变化的影响，但变暖同时还会改变降水模式。这些变化对植物等众多热带生物而言可能更为关键，却更难预测。</p>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-star">★</span> <span class="v-word">confirm</span> <span class="v-ipa">/kənˈfɜːm/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×5</span><br/>vt. 证实，确认（confirm that...）</div>
+      <div class="v-item"><span class="v-word">consequence</span> <span class="v-ipa">/ˈkɒnsɪkwəns/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>n. 结果，后果（= result / outcome）</div>
+      <div class="v-item"><span class="v-word">impact</span> <span class="v-ipa">/ˈɪmpækt/</span><br/>n. 影响，冲击（have an impact on）</div>
+      <div class="v-item"><span class="v-word">pattern</span> <span class="v-ipa">/ˈpæt(ə)n/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×4</span><br/>n. 模式，规律</div>
+    </div>
+  </div>
+
+  <!-- D Module B -->
+  <div class="mod-b-bar">模块 B：题干解析与高考应试技巧（红绿灯分层精讲）</div>
+  <div class="grid-row">
+    <div class="col-left">
+      <!-- Q32 RED -->
+      <div class="q-card-red">
+        <div class="q-stem"><span class="badge b-red">红灯 · 错题（学生选 C → 正解 D）</span>32. What does the underlined word “This” in paragraph 2 refer to?（第 2 段划线词“This”指代什么？）</div>
+        <div class="q-opts">
+          A. Global warming.（全球变暖。）&nbsp;&nbsp; B. Living in the tropics.（生活在热带地区。）<br/>
+          C. Killing polar bears off.（导致北极熊灭绝。）&nbsp;&nbsp; <strong>D. Insects becoming extinct.（昆虫灭绝。）</strong>
+        </div>
+        <p style="margin:3px 0;"><span class="q-box-title">【错因解剖】</span>学生误选 <strong>C</strong>，犯了典型的<strong>“代词跨段跳读 + 张冠李戴”</strong>错误！看到第 2 段前一句 <code>kill them off</code>，却跨回第 1 段抓取了 <code>rather than polar bears</code> 中的“北极熊”，忽略了 <code>rather than</code> 早已否定北极熊，且第 2 段整段主语是 <code>Insects in the tropics</code>。</p>
+        <p style="margin:3px 0;"><span class="q-skill-title">【应试技巧】</span><strong>代词指代就近前溯原则</strong>：<code>This</code> 紧承前句 <code>Insects in the tropics ... any further increases could quickly kill them off</code>（气温升高很快会把热带昆虫杀死），<code>kill them off</code> = <code>Insects becoming extinct</code>（昆虫灭绝），精准锁定 D。</p>
+      </div>
+
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>33. 答案 B</strong>（核心考点核对：第 3 段首句 <code>can only accept a narrow range of temperatures</code> 同义替换为 <code>can hardly stand up to temperature changes</code>。）
+      </div>
+
+      <!-- Q34 RED -->
+      <div class="q-card-red">
+        <div class="q-stem"><span class="badge b-red">红灯 · 错题（学生选 B → 正解 C）</span>34. What does the last paragraph mainly talk about?（最后一段主要讲什么？）</div>
+        <div class="q-opts">
+          A. The <span class="u-note">significance</span> of the research.（研究的意义。）&nbsp;&nbsp; B. The challenge facing the researchers.（研究者面临的挑战。）<br/>
+          <strong>C. <span class="u-note">Predictions</span> about the impacts of global warming.（对全球变暖影响的预测。）</strong>&nbsp;&nbsp; D. Suggestions on how to <span class="u-note">preserve</span> tropical regions.（如何保护热带地区的建议。）
+        </div>
+        <p style="margin:3px 0;"><span class="q-box-title">【错因解剖】</span>学生误选 <strong>B</strong>（且在试卷旁批注“局限性”），是因为过分聚焦于第 2 句的转折局部细节 <code>Our research focused only on...</code> 与尾句 <code>harder to predict</code>，把<strong>研究的“局限说明”误拔高成整段主旨</strong>，而忽略了段首主题句！</p>
+        <p style="margin:3px 0;"><span class="q-skill-title">【应试技巧】</span><strong>段落主旨抓“首句主题 + 高频复现词”</strong>：首句 <code>there will be other consequences of global warming that could also have a serious impact on tropical regions</code> + 次句 <code>warming also will change rainfall patterns</code> 连续用一般将来时 <code>will</code> 对变暖后果作出预测，直接对应 <code>Predictions about the impacts of global warming</code>（<code>consequences / impact</code> ↔ <code>impacts</code>；<code>will ...</code> ↔ <code>Predictions</code>）。
+        <div class="syntax-bracket"><strong>首句长难句拆解：</strong>[As well as the danger for insects], <u>the research</u>(主) <u>confirms</u>(谓) [that there will be other consequences of global warming (that could also have a serious impact on tropical regions, particularly on food crops)](宾语从句套定语从句).</div></p>
+      </div>
+
+      <!-- Q35 RED -->
+      <div class="q-card-red">
+        <div class="q-stem"><span class="badge b-red">红灯 · 错题（学生错选 → 正解 A）</span>35. What is the main purpose of this text?（本文的主要写作目的是什么？）</div>
+        <div class="q-opts">
+          <strong>A. To present a research result.（呈现一项研究成果。）</strong>&nbsp;&nbsp; B. To report a coming event.（报道即将发生的事件。）<br/>
+          C. To give practical advice.（给出实用建议。）&nbsp;&nbsp; D. To solve a problem.（解决一个问题。）
+        </div>
+        <p style="margin:3px 0;"><span class="q-box-title">【错因解剖】</span>学生未识别文章的<strong>科普科研报告文体特征</strong>，看到未来气候危机误选成了事件报道（B）或解决问题类倡议文（D）。</p>
+        <p style="margin:3px 0;"><span class="q-skill-title">【应试技巧】</span><strong>文体信号词秒判写作目的</strong>：全篇每段均有科研信号词——P1 <code>based on my research</code>、P2 <code>We have found</code>、P3 <code>our study shows</code>、P4 <code>We used... data</code>、P5 <code>We found</code>、P6 <code>the research confirms</code>，全程客观呈现研究发现，未提出具体解决方案（排除 C/D），属典型科研成果介绍文，必选 A。</p>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">significance</span> <span class="v-ipa">/sɪɡˈnɪfɪkəns/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>n. 重要性，意义</div>
+      <div class="v-item"><span class="v-word">prediction</span> <span class="v-ipa">/prɪˈdɪkʃ(ə)n/</span><br/>n. 预测，预报（动词 predict）</div>
+      <div class="v-item"><span class="v-word">preserve</span> <span class="v-ipa">/prɪˈzɜːv/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>vt. 保护，保存（= protect）</div>
+    </div>
+  </div>
+
+  <!-- ==================== 第四部分 写作专项 ==================== -->
+  <div class="passage-banner page-break">
+    <h2>第四部分 写作专项诊断 ｜ 单词拼写 · 汉译英 · 应用文写作</h2>
+    <span class="meta">原卷第 66–76 题 ｜ 基于学生答题卡逐题精批</span>
+  </div>
+  <div class="grid-header">
+    <div>逐题诊断（绿灯核对 / 红灯错因解剖与升格范文）（75%）</div>
+    <div>核心写作词汇与固定搭配（25%）</div>
+  </div>
+
+  <!-- 66-70 单词拼写 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p style="margin:0 0 5px 0;font-weight:700;color:#1e3a8a;">第一节 单词拼写（第 66–70 题｜学生得 2 / 5 分）</p>
+      <div class="q-card-red">
+        <strong>66.</strong> Even after many years, I can <span class="blank-ans">（<sup>66</sup> <span class="u-note">recognise / recognize</span>）</span> him at once, though he has long hair now. <span class="badge b-red">红灯</span><br/>
+        <span class="q-box-title">【学生失分】</span>误拼为 <code>regognise</code>（<code>c/g</code> 混淆且涂改）。记忆钩子：<code>re-</code>（再）+ <code>cogn</code>（知道/认知，同 <code>cognition</code>）+ <code>-ise/-ize</code>。
+      </div>
+      <div class="q-card-red">
+        <strong>67.</strong> As group leader, you must take <span class="blank-ans">（<sup>67</sup> <span class="u-note">responsibility</span>）</span> for the progress and results of your whole team. <span class="badge b-red">红灯</span><br/>
+        <span class="q-box-title">【学生失分】</span>写 <code>reg...</code> 后放弃。核心搭配：<code>take responsibility for ...</code>（对……承担责任）；由 <code>responsible</code> 去 <code>-le</code> 加 <code>-ility</code>。
+      </div>
+      <div class="q-card-green">
+        <span class="badge b-green">绿灯 · 做对</span><strong>68.</strong> <span class="blank-ans">（<sup>68</sup> unique）</span>（搭配：<code>be unique to ...</code> 为……所独有）
+      </div>
+      <div class="q-card-red">
+        <strong>69.</strong> With <span class="blank-ans">（<sup>69</sup> <span class="u-note">determination</span>）</span> (决心) and by practising constantly, I made steady progress. <span class="badge b-red">红灯</span><br/>
+        <span class="q-box-title">【学生失分】</span>涂掉未填出。词族记忆：<code>determine</code>（决定）→ <code>determined</code>（坚定的）→ <code>determination</code>（决心）。
+      </div>
+      <div class="q-card-green">
+        <span class="badge b-green">得分核对</span><strong>70.</strong> <span class="blank-ans">（<sup>70</sup> <span class="u-note">arrangements</span>）</span>（学生写 <code>schedules</code>；注意：<code>arrangement</code> 为可数名词复数“筹备安排”，<code>schedule</code> 偏重“时间表/日程”，写 <code>arrangements</code> 最贴切。）
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">recognise</span> <span class="v-ipa">/ˈrekəɡnaɪz/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>vt. 认出，识别；承认</div>
+      <div class="v-item"><span class="v-word">responsibility</span> <span class="v-ipa">/rɪˌspɒnsəˈbɪləti/</span> <span class="badge b-navy">考纲</span><br/>n. 责任，职责（take responsibility for）</div>
+      <div class="v-item"><span class="v-word">determination</span> <span class="v-ipa">/dɪˌtɜːmɪˈneɪʃn/</span> <span class="badge b-navy">考纲</span><br/>n. 决心，果断</div>
+      <div class="v-item"><span class="v-word">arrangement</span> <span class="v-ipa">/əˈreɪndʒmənt/</span> <span class="badge b-navy">考纲</span><br/>n. 安排，筹备（常用复数）</div>
+    </div>
+  </div>
+
+  <!-- 71-75 汉译英 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p style="margin:0 0 5px 0;font-weight:700;color:#1e3a8a;">第二节 汉译英（第 71–75 题｜答题卡逐句精批）</p>
+      <div class="q-card-red">
+        <strong>71. 你的艺术技巧非常出色，这给我留下了深刻的印象。（impression, which 引导非限制性定语从句）</strong><br/>
+        • <strong>学生作答：</strong><span class="err-del">It made a deeply impression for me which is your great art skills.</span><br/>
+        • <span class="q-box-title">【错因解剖】</span>① <strong>主从句倒置</strong>：应以“艺术技巧出色”作主句，再用 <code>, which ...</code> 指代前句；② <strong>词性错</strong>：<code>deeply</code>（副词）不能修饰名词 <code>impression</code>，须用形容词 <code>deep</code>；③ <strong>介词错</strong>：固定搭配为 <code>leave/make a deep impression <strong>on</strong> sb.</code>（非 <code>for</code>）。<br/>
+        • <span class="q-skill-title">【参考满分译文】</span><span class="err-fix">Your art skills are excellent, which leaves me a deep <span class="u-note">impression</span>.</span>（或 <code>leaves a deep impression on me</code>）
+      </div>
+
+      <div class="q-card-red">
+        <strong>72. 正是由于这个原因，Tom 没能按时到达目的地。（强调句）</strong><br/>
+        • <strong>学生作答：</strong><span class="err-del">It is the reason that Tom didn't get place on time.</span><br/>
+        • <span class="q-box-title">【错因解剖】</span>① <strong>时态错</strong>：“没能到达”为过去事实，强调句用 <code>It <strong>was</strong> ... that ...</code>；② <strong>漏介词</strong>：缺 <code><strong>for</strong> this reason</code>；③ <strong>中式直译</strong>：<code>get place</code> 错且缺 <code>to</code>，应用 <code>reach the destination</code>。<br/>
+        • <span class="q-skill-title">【参考满分译文】</span><span class="err-fix">It was for this reason that Tom didn't reach the <span class="u-note">destination</span> on time / schedule.</span>
+      </div>
+
+      <div class="q-card-red">
+        <strong>73. 有人强烈建议青少年应该积极地参加志愿者活动。（recommend）</strong><br/>
+        • <strong>学生作答：</strong><span class="err-del">Teenagers are recommended to postive take a part in volunteer activies by someone.</span><br/>
+        • <span class="q-box-title">【错因解剖】</span>① <strong>多处拼写错</strong>：<code>postive</code> 少 <code>i</code>、<code>activies</code> 少 <code>t</code>（应为 <code>activities</code>）；② <strong>词性错</strong>：修饰动词应使用副词 <code>actively</code>（或 <code>positively</code>）；③ <strong>搭配错</strong>：<code>take part in</code> 无冠词 <code>a</code>；④ <strong>句型地道度</strong>：用形式主语 <code>It is strongly recommended that ... (should) do</code> 替代生硬的 <code>by someone</code>。<br/>
+        • <span class="q-skill-title">【参考满分译文】</span><span class="err-fix">It is strongly <span class="u-note">recommended</span> that teenagers should actively take part in / participate in volunteer activities.</span>
+      </div>
+
+      <div class="q-card-red">
+        <strong>74. 我认为经常锻炼对我们的健康是非常有帮助的。（it 作形式宾语）</strong><br/>
+        • <strong>学生作答：</strong><span class="err-del">I think it's helpful our health that often do exercises.</span><br/>
+        • <span class="q-box-title">【错因解剖】</span>① <strong>形式宾语结构缺失</strong>：未掌握 <code>think/find it + adj. (+ for sb./sth.) + to do sth.</code>，错写成了 <code>it's ... that ...</code> 且缺逻辑动作者；② <strong>漏介词</strong>：<code>helpful <strong>to/for</strong> our health</code>；③ <strong>用词</strong>：泛指“锻炼”用 <code>work out / exercise regularly</code>，不用 <code>often do exercises</code>。<br/>
+        • <span class="q-skill-title">【参考满分译文】</span><span class="err-fix">I find/think it helpful for our fitness/health to work out / exercise <span class="u-note">regularly</span>.</span>
+      </div>
+
+      <div class="q-card-red">
+        <strong>75. 你的善意会对别人产生积极的影响。（difference）</strong><br/>
+        • <strong>学生作答：</strong><span class="err-del">Your kinds will have a good difference for each other.</span><br/>
+        • <span class="q-box-title">【错因解剖】</span>① <strong>词性混用</strong>：<code>kinds</code>（“种类”）≠ “善意”（不可数名词 <code>kindness</code>）；② <strong>动词与介词错配</strong>：<code><strong>make</strong> a positive difference <strong>to</strong> sb.</code>（非 <code>have ... for</code>）；③ <strong>词义偏误</strong>：<code>each other</code>（彼此）≠ “别人”（<code>others</code>）。<br/>
+        • <span class="q-skill-title">【参考满分译文】</span><span class="err-fix">Your kindness can <span class="u-note">make a positive difference to</span> others.</span>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">impression</span> <span class="v-ipa">/ɪmˈpreʃ(ə)n/</span> <span class="badge b-navy">考纲</span><br/>n. 印象（leave a deep impression on sb.）</div>
+      <div class="v-item"><span class="v-word">destination</span> <span class="v-ipa">/ˌdestɪˈneɪʃ(ə)n/</span> <span class="badge b-navy">考纲</span><br/>n. 目的地，终点</div>
+      <div class="v-item"><span class="v-word">recommend</span> <span class="v-ipa">/ˌrekəˈmend/</span> <span class="badge b-navy">考纲</span> <span class="badge b-amber">真题×1</span><br/>vt. 推荐，建议（后接 that 从句用虚拟语气 (should) do）</div>
+      <div class="v-item"><span class="v-word">regularly</span> <span class="v-ipa">/ˈreɡjələli/</span><br/>adv. 有规律地，经常地（adj. regular）</div>
+      <div class="v-phr"><strong>高频句块：</strong><code>make a positive difference to ...</code> 对……产生积极影响</div>
+    </div>
+  </div>
+
+  <!-- 76 应用文写作 -->
+  <div class="grid-row">
+    <div class="col-left">
+      <p style="margin:0 0 5px 0;font-weight:700;color:#1e3a8a;">第三节 应用文写作（第 76 题：邀请/推荐交换生 David 加入阅读社团｜满分 25 分）</p>
+      <div class="essay-box">
+        <p style="margin:0 0 4px 0;"><strong>【学生答题卡原文与逐点精批】</strong></p>
+        <p class="en-text" style="font-size:8.6pt;margin:0 0 4px 0;">
+          Dear David,<br/>
+          I'm writing to <span class="err-del">tell you something about our school club</span> <span class="err-fix">【要点缺失：未直接点明“推荐加入阅读社团”】</span>. <span class="err-del">Lastly</span><span class="err-fix">(Recently)</span>, our school <span class="err-del">hold</span><span class="err-fix">(has set up)</span> a new reading club that is inviting students to join around school. The club is designed <span class="err-del">for encouraging students to learning a better reading habbits</span><span class="err-fix">(to encourage students to form good reading habits)</span>. Sharing your <span class="err-del">loved</span><span class="err-fix">(favourite)</span> books is one of <span class="err-fix">the</span> main activities <span class="err-del">from</span><span class="err-fix">(in)</span> the club. I strongly recommend you <span class="err-del">to sign up</span><span class="err-fix">(sign up / joining)</span> for the club, because it not only <span class="err-del">enrichs</span><span class="err-fix">(enriches)</span> your <span class="err-del">knowlage</span><span class="err-fix">(knowledge)</span>, but also widens your view.<br/>
+          I'm looking forward to your reply and <span class="err-del">meet</span><span class="err-fix">(meeting)</span> you at <span class="err-fix">the</span> reading club.<br/>
+          Yours, Li Hua.
+        </p>
+        <p style="margin:4px 0 0 0;font-size:8.4pt;color:#b91c1c;"><strong>【三大硬伤复盘】</strong>① <strong>拼写高频失分</strong>：<code>habbits</code>（多b）、<code>enrichs</code>（漏e）、<code>knowlage</code>（错a）、<code>strengly</code>（曾涂改）；② <strong>非谓语混用</strong>：<code>to learning</code>、<code>looking forward to ... and meet</code>（不平行）；③ <strong>语篇不贴合交换生身份</strong>：只泛泛谈“丰富知识”，未结合 David 交换生身份给出“深入了解中国文化、提升中文、结识同好”等专属推荐理由。</p>
+      </div>
+
+      <div class="essay-box" style="background:#f0f9ff;border-color:#bae6fd;">
+        <p style="margin:0 0 3px 0;color:#1e3a8a;"><strong>【官方参考高分范文】（重点背诵下划线高分语块）</strong></p>
+        <p class="en-text" style="font-size:8.6pt;margin:0;">
+          Dear David,<br/>
+          Hearing that our school has set up a new reading club to encourage students to form good reading habits, I’m writing to recommend you to join it.<br/>
+          The club hosts <span class="u-note">a wide range of</span> activities <span class="u-note">on a regular basis</span>, such as book-sharing sessions and reading discussions, where members exchange views on their favourite books. It will also hold reading lectures and book review competitions from time to time. As far as I’m concerned, it serves as an ideal platform for you to <span class="u-note">deepen your insight into</span> Chinese culture while <span class="u-note">polishing</span> your Chinese. What matters most is that you can meet more <span class="u-note">like-minded</span> book lovers here.<br/>
+          <span class="u-note">I would greatly appreciate it if you could consider</span> my recommendation.<br/>
+          Yours, Li Hua
+        </p>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="v-item"><span class="v-word">a wide range of</span><br/>各种各样的（替换 many）</div>
+      <div class="v-item"><span class="v-word">on a regular basis</span><br/>定期地（替换 often/usually）</div>
+      <div class="v-item"><span class="v-word">deepen one's insight into</span><br/>加深对……的洞察/理解</div>
+      <div class="v-item"><span class="v-word">polish</span> <span class="v-ipa">/ˈpɒlɪʃ/</span> <span class="badge b-navy">考纲</span> <span class="badge b-red">熟词僻义</span><br/>vt. <strong>润色，提升（语言能力）</strong></div>
+      <div class="v-item"><span class="v-word">like-minded</span><br/>adj. 志同道合的</div>
+      <div class="v-phr"><strong>高分结尾句：</strong><code>I would greatly appreciate it if you could consider...</code>（it 作形式宾语，呼应第74题考点！）</div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,281 @@
+@import "tailwindcss";
+
+:root {
+  /* === Font Variables (CSS Stack with Offline-Safe Chinese Fallbacks) === */
+  --font-instrument-serif: "Instrument Serif";
+  --font-gochi-hand: "Gochi Hand";
+  --font-geist-mono: "Geist Mono";
+  --font-averia-serif: "Averia Serif Libre";
+  --font-dm-sans: "DM Sans";
+  --font-noto-serif-sc: "Noto Serif SC";
+
+  /* === Core Palette: Dark Workbench × Warm Paper × Vermilion Ink === */
+  --jz-desk: #171717;
+  --jz-desk-elevated: #1e1e1e;
+  --jz-desk-mat: #1b1b1b;
+  --jz-desk-border: rgba(255, 251, 245, 0.14);
+
+  --jz-paper: #f5ece3;
+  --jz-paper-warm: #f2e3cf;
+  --jz-paper-cream: #f0e5cc;
+  --jz-paper-doc: #f9f8f6;
+  --jz-paper-bright: #fffbf5;
+  --jz-paper-muted: #d9cdc0;
+
+  --jz-ink-red: #e35342;
+  --jz-ink-red-dark: #c24234;
+  --jz-ink-coral: #f86c69;
+  --jz-ink-charcoal: #171717;
+  --jz-ink-body: #3f3d3a;
+  --jz-ink-meta: #75706a;
+
+  --jz-accent-cobalt: #2754a9;
+  --jz-accent-mustard: #edbe24;
+  --jz-accent-sage: #5c7a52;
+
+  /* === Tactile Physical Shadows === */
+  --shadow-paper-subtle: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sticker: 0 3px 2px 1px rgba(0, 0, 0, 0.48);
+  --shadow-card: 0 14px 30px -10px rgba(0, 0, 0, 0.55), 0 4px 10px -2px rgba(0, 0, 0, 0.35);
+  --shadow-book-stack:
+    0 1px 0 0 rgba(0, 0, 0, 0.65),
+    0 4px 0 -1px #ebe0d3,
+    0 5px 0 -1px rgba(0, 0, 0, 0.45),
+    0 10px 0 -3px #dfd2c3,
+    0 22px 45px -12px rgba(0, 0, 0, 0.72);
+  --shadow-doc-stack:
+    0 2px 0 0 rgba(0, 0, 0, 0.35),
+    0 20px 50px -15px rgba(0, 0, 0, 0.68);
+  --shadow-red-glow:
+    0 0 32px rgba(227, 83, 66, 0.34),
+    0 2px 8px rgba(248, 108, 105, 0.4);
+
+  --rail-width: 44px;
+}
+
+@layer base {
+  html {
+    background-color: var(--jz-desk);
+    color: var(--jz-paper);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--jz-desk);
+    color: var(--jz-paper);
+    font-family:
+      var(--font-dm-sans),
+      "PingFang SC",
+      "Hiragino Sans GB",
+      "Microsoft YaHei",
+      "Noto Sans SC",
+      system-ui,
+      sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--jz-ink-red);
+    color: var(--jz-paper-bright);
+  }
+}
+
+/* === Font Utility Classes (Safe Chinese Fallbacks) === */
+.font-display {
+  font-family:
+    var(--font-instrument-serif),
+    var(--font-noto-serif-sc),
+    "Songti SC",
+    "STSong",
+    "SimSun",
+    Georgia,
+    serif;
+}
+
+.font-hand {
+  font-family:
+    var(--font-gochi-hand),
+    "LXGW WenKai",
+    "Kaiti SC",
+    "STKaiti",
+    "KaiTi",
+    cursive,
+    sans-serif;
+}
+
+.font-mono-tech {
+  font-family:
+    var(--font-geist-mono),
+    ui-monospace,
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+}
+
+.font-editorial {
+  font-family:
+    var(--font-averia-serif),
+    var(--font-noto-serif-sc),
+    "Songti SC",
+    Georgia,
+    serif;
+}
+
+/* === Global Subtle Film-Grain Noise Overlay === */
+.jz-noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.055;
+  background-repeat: repeat;
+  background-size: 168px 168px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* === Desk Background Texture === */
+.jz-desk-bg {
+  background-color: var(--jz-desk);
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(227, 83, 66, 0.05), transparent 40%),
+    radial-gradient(circle at 80% 60%, rgba(245, 236, 227, 0.03), transparent 45%);
+}
+
+/* === Notebook Graph-Paper Surface === */
+.jz-paper-grid {
+  background-color: var(--jz-paper);
+  background-image:
+    linear-gradient(to right, rgba(227, 83, 66, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(227, 83, 66, 0.11) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.jz-paper-grid-soft {
+  background-color: var(--jz-paper-doc);
+  background-image:
+    linear-gradient(to right, rgba(160, 145, 130, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(160, 145, 130, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* === Dark Cutting Mat Workbench (Inspired by jackiezhang.co.za) === */
+.jz-cutting-mat-dark {
+  background-color: var(--jz-desk-mat);
+  background-image:
+    linear-gradient(to right, rgba(245, 236, 227, 0.15) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 236, 227, 0.15) 1px, transparent 1px),
+    linear-gradient(to right, rgba(245, 236, 227, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 236, 227, 0.05) 1px, transparent 1px);
+  background-size: 112px 112px, 112px 112px, 28px 28px, 28px 28px;
+  border: 1.5px solid rgba(245, 236, 227, 0.24);
+}
+
+/* === Barcode Texture === */
+.jz-barcode {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--jz-ink-charcoal) 0 2px,
+    transparent 2px 4px,
+    var(--jz-ink-charcoal) 4px 5px,
+    transparent 5px 8px,
+    var(--jz-ink-charcoal) 8px 11px,
+    transparent 11px 13px,
+    var(--jz-ink-charcoal) 13px 14px,
+    transparent 14px 16px
+  );
+}
+
+/* === CRT Screen Subtle Scanlines === */
+.jz-crt-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(23, 23, 23, 0.1) 0px,
+    rgba(23, 23, 23, 0.1) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* === Paper Fold Crease === */
+.jz-book-crease {
+  background: linear-gradient(
+    to bottom,
+    rgba(23, 23, 23, 0.16) 0%,
+    rgba(23, 23, 23, 0.05) 28%,
+    rgba(255, 251, 245, 0.45) 55%,
+    transparent 100%
+  );
+}
+
+/* === Ticket Perforation === */
+.jz-ticket-perf-v {
+  background-image: radial-gradient(circle, var(--jz-desk) 5px, transparent 5.5px);
+  background-size: 12px 18px;
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+/* === Horizontal Marquee === */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.jz-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.jz-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* === Subtle Float === */
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.jz-float-slow {
+  animation: subtleFloat 5.5s ease-in-out infinite;
+}
+
+/* === Scrollbar Styling (subtle dark desk aesthetic) === */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3633;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--jz-ink-red);
+}
+
+/* === Hide scrollbar utility === */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
