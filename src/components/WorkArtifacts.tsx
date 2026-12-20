@@ -114,7 +114,7 @@ function CrtArtifact({ project }: { project: ProjectCase }) {
               rel="noreferrer"
               className="font-mono-tech inline-flex items-center gap-1.5 rounded-full border border-[#f5ece3]/25 px-3.5 py-2 text-[11px] text-[#f5ece3] transition-colors hover:border-[#e35342] hover:text-[#e35342]"
             >
-              零 Key 在线看板
+              体验攻防剧场 Demo
               <ExternalLink className="h-3 w-3" />
             </a>
           )}

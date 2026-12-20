@@ -52,6 +52,7 @@ export interface ProjectCase {
   demoUrl?: string;
   demoLabel?: string;
   embeddedDemoUrl?: string;
+  embeddedDemoTitle?: string;
   githubUrl?: string;
   mediaPath?: string;
   mediaCaption?: string;
@@ -91,6 +92,7 @@ export interface DemoItem {
   accent: "red" | "cobalt" | "charcoal" | "mustard";
   caseHref?: string;
   embeddedDemoUrl?: string;
+  embeddedDemoTitle?: string;
   externalUrl?: string;
   externalLabel?: string;
   githubUrl?: string;
@@ -335,10 +337,14 @@ export const projects: ProjectCase[] = [
         "明确说明本项目为离线仿真沙箱实战，未接入真实线上流量；代码实现通过自然语言驱动 AI Coding Agent 完成，本人主导场景边界定义、评测纪律与 Bad Case 策略迭代。",
     },
     demoUrl: "https://yih52146-cyber.github.io/ecommerce-agent-eval-lab/",
-    demoLabel: "体验零 Key 在线评测看板",
+    demoLabel: "新窗口体验攻防剧场 & 护栏压测",
+    embeddedDemoUrl: "/demos/p6-agent-eval-demo.html",
+    embeddedDemoTitle:
+      "P6 电商售后 Agent 攻防剧场 & 护栏压测台（零 Key 真实归档，可直接点击体验）",
     githubUrl: "https://github.com/yih52146-cyber/ecommerce-agent-eval-lab",
     mediaPath: "/assets/p6-eval-dashboard.png",
-    mediaCaption: "零 API Key 在线交互评测看板（4 大视图：9 轮总览 / 切片对比 / 三模型帕累托 / 11 例分歧仲裁）",
+    mediaCaption:
+      "全新升级攻防剧场（4 大视图：手机端实战剧场 × X 光抓假工单 / 10 秒裁判小测 & 在线护栏压测 / 帕累托 & 商用 ROI / 9 轮归档与 11 例仲裁）",
   },
   {
     slug: "p3-shein-strategy-competition",
@@ -724,17 +730,21 @@ export const cuttingMatDemos: DemoItem[] = [
   },
   {
     id: "demo-eval-lab",
-    code: "P6 · LIVE DASHBOARD",
+    code: "P6 · LIVE THEATER",
     name: "Eval Lab",
-    oneLiner: "跨境电商售后 Agent 零 Key 评测看板",
-    description: "完整展示 9 轮不可变实验演进、异源双裁判分歧仲裁（省 75.6% 人力）与三模型帕累托选型。",
-    tag: "零 Key 离线看板",
+    oneLiner: "售后 Agent 攻防剧场与护栏压测台",
+    description:
+      "手机端实战回放 × 抓假工单红灯拦截 × 10 秒人类裁判小测 × 商用 ROI 算账器，零 Key 打开即玩。",
+    tag: "可交互攻防剧场",
     mediaPath: "/assets/p6-eval-dashboard.png",
     mediaType: "image",
     accent: "red",
     caseHref: "/work/p6-after-sales-eval",
+    embeddedDemoUrl: "/demos/p6-agent-eval-demo.html",
+    embeddedDemoTitle:
+      "P6 电商售后 Agent 攻防剧场 & 护栏压测台（零 Key 离线交互）",
     externalUrl: "https://yih52146-cyber.github.io/ecommerce-agent-eval-lab/",
-    externalLabel: "打开在线看板",
+    externalLabel: "直接体验攻防剧场",
     githubUrl: "https://github.com/yih52146-cyber/ecommerce-agent-eval-lab",
     tiltClass: "md:rotate-[1.1deg]",
   },

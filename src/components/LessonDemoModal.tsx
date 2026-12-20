@@ -9,16 +9,18 @@ interface LessonDemoModalProps {
   onClose: () => void;
   url: string;
   title?: string;
+  externalUrl?: string;
 }
 
 /**
- * 站内仿真浏览器预览弹窗：零跳出体验真实 3:1 CSS Grid 互动教案 HTML Demo
+ * 站内仿真浏览器预览弹窗：零跳出体验真实互动 Demo（P1 教案 / P6 售后 Agent 攻防剧场）
  */
 export function LessonDemoModal({
   open,
   onClose,
   url,
   title = "P1 真实交付示例 · 3:1 CSS Grid 互动网页教案（已脱敏）",
+  externalUrl,
 }: LessonDemoModalProps) {
   useEffect(() => {
     if (!open) return;
@@ -69,7 +71,7 @@ export function LessonDemoModal({
 
               <div className="flex items-center gap-2">
                 <a
-                  href={url}
+                  href={externalUrl ?? url}
                   target="_blank"
                   rel="noreferrer"
                   className="font-mono-tech inline-flex items-center gap-1 rounded-full border border-[#f5ece3]/20 bg-[#252422] px-3 py-1.5 text-[11px] text-[#f5ece3] transition-colors hover:border-[#e35342] hover:text-[#e35342]"
@@ -88,11 +90,11 @@ export function LessonDemoModal({
               </div>
             </div>
 
-            {/* 嵌入真实互动教案 */}
+            {/* 嵌入真实互动 Demo */}
             <iframe
               src={url}
               title={title}
-              className="h-full w-full flex-1 bg-white"
+              className="h-full w-full flex-1 bg-[#0c1017]"
             />
           </motion.div>
         </motion.div>

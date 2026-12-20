@@ -18,7 +18,11 @@ const accentColorMap = {
 };
 
 export function CuttingMatDemos() {
-  const [modalUrl, setModalUrl] = useState<string | null>(null);
+  const [modalDemo, setModalDemo] = useState<{
+    url: string;
+    title?: string;
+    externalUrl?: string;
+  } | null>(null);
 
   return (
     <section id="demos" className="relative mx-auto max-w-[1060px] pt-16 pb-6 sm:pt-20">
@@ -146,7 +150,13 @@ export function CuttingMatDemos() {
                     {demo.embeddedDemoUrl ? (
                       <button
                         type="button"
-                        onClick={() => setModalUrl(demo.embeddedDemoUrl!)}
+                        onClick={() =>
+                          setModalDemo({
+                            url: demo.embeddedDemoUrl!,
+                            title: demo.embeddedDemoTitle ?? `${demo.name} — 实时互动预览`,
+                            externalUrl: demo.externalUrl ?? demo.embeddedDemoUrl,
+                          })
+                        }
                         className="font-mono-tech ml-auto inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#171717] px-3 py-1 text-[11px] text-[#f5ece3] transition-colors hover:bg-[#e35342]"
                       >
                         <Play className="h-3 w-3 fill-current" />
@@ -182,11 +192,13 @@ export function CuttingMatDemos() {
         </div>
       </div>
 
-      {/* 站内嵌入真实教案预览弹窗 */}
+      {/* 站内嵌入真实互动 Demo 预览弹窗 */}
       <LessonDemoModal
-        open={Boolean(modalUrl)}
-        onClose={() => setModalUrl(null)}
-        url={modalUrl ?? "/demos/p1-lesson-demo.html"}
+        open={Boolean(modalDemo)}
+        onClose={() => setModalDemo(null)}
+        url={modalDemo?.url ?? "/demos/p1-lesson-demo.html"}
+        title={modalDemo?.title}
+        externalUrl={modalDemo?.externalUrl}
       />
     </section>
   );

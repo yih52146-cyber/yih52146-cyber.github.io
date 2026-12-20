@@ -153,11 +153,12 @@ export default async function ProjectDetailPage({
                           <span className="h-2.5 w-2.5 rounded-full bg-[#5c7a52]" />
                         </span>
                         <span className="font-mono-tech text-[11px] text-[#f5ece3]/85">
-                          实时互动网页教案预览（3:1 Grid 下划联动 · 已脱敏，可直接滚轮浏览）
+                          {project.embeddedDemoTitle ??
+                            "实时互动 Demo 预览（可直接点击与滚轮交互）"}
                         </span>
                       </div>
                       <a
-                        href={project.embeddedDemoUrl}
+                        href={project.demoUrl ?? project.embeddedDemoUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="font-mono-tech inline-flex items-center gap-1 text-[11px] text-[#f8a095] hover:text-[#fffbf5]"
@@ -168,8 +169,12 @@ export default async function ProjectDetailPage({
                     </div>
                     <iframe
                       src={project.embeddedDemoUrl}
-                      title={`${project.title} — 实时互动教案预览`}
-                      className="h-[520px] w-full bg-white"
+                      title={`${project.title} — ${project.embeddedDemoTitle ?? "实时互动 Demo 预览"}`}
+                      className={`w-full ${
+                        project.idCode === "P6"
+                          ? "h-[640px] bg-[#0c1017]"
+                          : "h-[520px] bg-white"
+                      }`}
                     />
                   </div>
 
