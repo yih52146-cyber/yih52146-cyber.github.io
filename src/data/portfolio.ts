@@ -342,7 +342,7 @@ export const projects: ProjectCase[] = [
     embeddedDemoTitle:
       "P6 电商售后 Agent 攻防剧场 & 护栏压测台（零 Key 真实归档，可直接点击体验）",
     githubUrl: "https://github.com/yih52146-cyber/ecommerce-agent-eval-lab",
-    mediaPath: "/assets/p6-eval-dashboard.png",
+    mediaPath: "/assets/p6-eval-dashboard.png?v=3",
     mediaCaption:
       "全新升级攻防剧场（4 大视图：手机端实战剧场 × X 光抓假工单 / 10 秒裁判小测 & 在线护栏压测 / 帕累托 & 商用 ROI / 9 轮归档与 11 例仲裁）",
   },
@@ -736,7 +736,7 @@ export const cuttingMatDemos: DemoItem[] = [
     description:
       "手机端实战回放 × 抓假工单红灯拦截 × 10 秒人类裁判小测 × 商用 ROI 算账器，零 Key 打开即玩。",
     tag: "可交互攻防剧场",
-    mediaPath: "/assets/p6-eval-dashboard.png",
+    mediaPath: "/assets/p6-eval-dashboard.png?v=3",
     mediaType: "image",
     accent: "red",
     caseHref: "/work/p6-after-sales-eval",
