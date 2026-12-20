@@ -908,13 +908,57 @@ export const aboutData = {
     ],
   },
   toolkitCard: {
-    title: "工具栈与协作方式",
-    items: [
-      "常用模型与 Agent：Gemini / ChatGPT / DeepSeek / Antigravity / Codex",
-      "协作分工说明：代码与脚本主要由自然语言驱动 AI Coding Agent 实现；本人主导需求定义、评测纪律、边界护栏与迭代取舍",
-      "日常效率与内容工具：Notion、Excel、PPT、剪映",
-      "正在系统补强：SQL 基础查询（SELECT / GROUP BY / JOIN）与线上指标分析",
+    title: "核心技能与工具栈",
+    groups: [
+      {
+        category: "Agent 架构与产品设计",
+        accent: "#e35342",
+        tags: [
+          "Prompt 策略与元护栏",
+          "工具权限与转人工边界",
+          "规则引擎 + LLM 混排",
+          "两阶段架构解耦",
+          "人机协同审校闭环",
+        ],
+      },
+      {
+        category: "大模型评测与质检",
+        accent: "#2754a9",
+        tags: [
+          "分层防污染评测集",
+          "异源双裁判校准 (κ)",
+          "Bad Case 归因回归",
+          "终态状态校验 (SQLite)",
+          "Promptfoo",
+          "OpenAI Agents SDK",
+        ],
+      },
+      {
+        category: "策略建模与商业 ROI",
+        accent: "#d99b08",
+        tags: [
+          "不对称代价决策",
+          "防时间穿越验证 (LOBO)",
+          "帕累托模型选型",
+          "AIGC 管线成本止损",
+          "业务池 ROI 拆解",
+        ],
+      },
+      {
+        category: "AI-Native 原型与协同",
+        accent: "#5c7a52",
+        tags: [
+          "Gemini / DeepSeek / ChatGPT",
+          "Codex / Antigravity",
+          "JSON 契约驱动原型",
+          "双端交付 (Web + DOCX)",
+          "GitHub Pages",
+          "Notion / Excel",
+        ],
+      },
     ],
+    workflowNote:
+      "AI-Native 交付方式：以场景边界定义、数据契约约束与自动化验收门禁为核心，协同 AI Coding Agent 完成可交互原型与评测闭环落地。",
   },
   timeline: [
     {

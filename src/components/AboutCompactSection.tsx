@@ -24,36 +24,58 @@ export function AboutCompactSection() {
         className="jz-paper-grid-soft overflow-hidden rounded-[24px] border border-[#e3dcd2] bg-[#f9f8f6] p-6 text-[#171717] sm:p-9"
         style={{ boxShadow: "var(--shadow-book-stack)" }}
       >
-        {/* 1. 基本信息 + 工具与协作边界 */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <div className="rounded-[18px] border border-[#e6dfd5] bg-[#fffbf5] p-5">
+        {/* 1. 基本信息 + 核心技能与工具栈 */}
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="rounded-[18px] border border-[#e6dfd5] bg-[#fffbf5] p-5 md:col-span-5">
             <h3 className="mb-3.5 border-b border-dashed border-[#e35342]/35 pb-2 text-[17px] font-bold text-[#171717]">
               基本情况
             </h3>
-            <dl className="space-y-2.5 text-[13.5px]">
+            <dl className="space-y-3 text-[13.5px]">
               {aboutData.quickProfile.map((row) => (
                 <div key={row.label} className="flex items-baseline gap-3">
                   <dt className="w-11 shrink-0 rounded bg-[#e35342]/12 px-1.5 py-0.5 text-center text-[11px] font-semibold text-[#e35342]">
                     {row.label}
                   </dt>
-                  <dd className="font-medium text-[#2d2a27]">{row.value}</dd>
+                  <dd className="font-medium leading-relaxed text-[#2d2a27]">{row.value}</dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <div className="rounded-[18px] border border-[#e6dfd5] bg-[#fffbf5] p-5">
-            <h3 className="mb-3.5 border-b border-dashed border-[#e35342]/35 pb-2 text-[17px] font-bold text-[#171717]">
-              {aboutData.toolkitCard.title}
-            </h3>
-            <ul className="space-y-2.5 text-[13px] leading-[1.6] text-[#3f3d3a]">
-              {aboutData.toolkitCard.items.map((item) => (
-                <li key={item} className="flex items-start gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#e35342]" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="flex flex-col justify-between rounded-[18px] border border-[#e6dfd5] bg-[#fffbf5] p-5 md:col-span-7">
+            <div>
+              <h3 className="mb-4 border-b border-dashed border-[#e35342]/35 pb-2 text-[17px] font-bold text-[#171717]">
+                {aboutData.toolkitCard.title}
+              </h3>
+
+              <div className="space-y-3.5">
+                {aboutData.toolkitCard.groups.map((group) => (
+                  <div key={group.category}>
+                    <div className="mb-1.5 flex items-center gap-2 text-[12px] font-bold text-[#171717]">
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: group.accent }}
+                      />
+                      <span>{group.category}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 pl-4">
+                      {group.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-[#e3d8ca] bg-[#f9f6f1] px-2.5 py-1 text-[11.5px] font-medium text-[#2d2a27]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-4 rounded-[12px] border border-dashed border-[#e35342]/35 bg-[#fff6f4] px-3.5 py-2.5 text-[12px] leading-[1.6] text-[#4f4b46]">
+              {aboutData.toolkitCard.workflowNote}
+            </div>
           </div>
         </div>
 
