@@ -155,23 +155,18 @@ export function HeroBook() {
                   />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-baseline gap-2">
-                    <span className="text-[18px] font-bold text-[#171717]">邵佳慧</span>
-                    <span className="rounded-full bg-[#e35342]/12 px-2 py-0.5 text-[10.5px] font-semibold text-[#e35342]">
-                      大三在读
-                    </span>
+                  <div className="text-[19px] font-bold text-[#171717]">邵佳慧</div>
+                  <div className="mt-1 text-[13px] font-medium text-[#e35342]">
+                    {siteProfile.role}
                   </div>
-                  <div className="mt-1 text-[12.5px] text-[#555555]">
-                    山东农业大学 · 农学本科
-                  </div>
-                  <div className="mt-1 text-[12px] text-[#75706a]">
-                    CET-6 · 辩论队三辩 · 200+ 份真实交付
+                  <div className="mt-1 text-[12px] text-[#66615b]">
+                    4 个完整 AI 项目 · 3 个可交互 Demo
                   </div>
                   <a
                     href="#about"
-                    className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-[#e35342] hover:underline"
+                    className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-[#171717] hover:text-[#e35342] hover:underline"
                   >
-                    了解背景与协作方式 ↓
+                    了解工作方式 ↓
                   </a>
                 </div>
               </div>

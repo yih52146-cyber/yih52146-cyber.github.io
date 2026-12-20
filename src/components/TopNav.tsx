@@ -4,24 +4,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
-import { Check, Copy, ExternalLink, Github, Mail } from "lucide-react";
+import { Check, Copy, ExternalLink, Github, Mail, MessageCircle, Phone } from "lucide-react";
 import { siteProfile } from "@/data/portfolio";
+
+type CopyKey = "phone" | "wechat" | "email" | null;
 
 export function TopNav() {
   const pathname = usePathname();
   const [connectOpen, setConnectOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copiedKey, setCopiedKey] = useState<CopyKey>(null);
 
   const isHome = pathname === "/";
   const isWork = pathname?.startsWith("/work");
 
-  const handleCopyEmail = async () => {
+  const handleCopy = async (text: string, key: Exclude<CopyKey, null>) => {
     try {
-      await navigator.clipboard.writeText(siteProfile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      await navigator.clipboard.writeText(text);
+      setCopiedKey(key);
+      setTimeout(() => setCopiedKey(null), 1800);
     } catch {
-      setCopied(false);
+      setCopiedKey(null);
     }
   };
 
@@ -96,25 +98,66 @@ export function TopNav() {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                  className="absolute right-0 top-11 z-50 w-[310px] rounded-[16px] border border-[#171717]/15 bg-[#f5ece3] p-4 text-[#171717]"
+                  className="absolute right-0 top-11 z-50 w-[290px] rounded-[16px] border border-[#171717]/15 bg-[#f5ece3] p-4 text-[#171717]"
                   style={{ boxShadow: "var(--shadow-card)" }}
                 >
                   <div className="mb-2.5 flex items-center justify-between text-[11px] font-semibold text-[#e35342]">
-                    <span>联系与在线 Demo</span>
-                    <span className="font-mono-tech text-[#75706a]">可实习 6 个月+</span>
+                    <span>联系方式</span>
+                    <span className="text-[#75706a]">可实习 6 个月+</span>
                   </div>
 
                   <div className="space-y-2 text-[13px]">
                     <button
                       type="button"
-                      onClick={handleCopyEmail}
+                      onClick={() => handleCopy(siteProfile.phone, "phone")}
                       className="flex w-full cursor-pointer items-center justify-between rounded-[10px] border border-[#171717]/12 bg-[#fffbf5] px-3 py-2 text-left transition-colors hover:border-[#e35342]"
                     >
-                      <span className="flex items-center gap-2 font-mono-tech text-[12px]">
-                        <Mail className="h-3.5 w-3.5 text-[#e35342]" />
-                        {siteProfile.email}
+                      <span className="flex items-center gap-2">
+                        <Phone className="h-3.5 w-3.5 text-[#e35342]" />
+                        <span className="text-[11px] text-[#75706a]">手机</span>
+                        <span className="font-mono-tech text-[12px] font-medium">
+                          {siteProfile.phone}
+                        </span>
                       </span>
-                      {copied ? (
+                      {copiedKey === "phone" ? (
+                        <Check className="h-3.5 w-3.5 text-[#5c7a52]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5 text-[#171717]/45" />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(siteProfile.wechat, "wechat")}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-[10px] border border-[#171717]/12 bg-[#fffbf5] px-3 py-2 text-left transition-colors hover:border-[#e35342]"
+                    >
+                      <span className="flex items-center gap-2">
+                        <MessageCircle className="h-3.5 w-3.5 text-[#5c7a52]" />
+                        <span className="text-[11px] text-[#75706a]">微信</span>
+                        <span className="font-mono-tech text-[12px] font-medium">
+                          {siteProfile.wechat}
+                        </span>
+                      </span>
+                      {copiedKey === "wechat" ? (
+                        <Check className="h-3.5 w-3.5 text-[#5c7a52]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5 text-[#171717]/45" />
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(siteProfile.email, "email")}
+                      className="flex w-full cursor-pointer items-center justify-between rounded-[10px] border border-[#171717]/12 bg-[#fffbf5] px-3 py-2 text-left transition-colors hover:border-[#e35342]"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Mail className="h-3.5 w-3.5 text-[#e35342]" />
+                        <span className="text-[11px] text-[#75706a]">邮箱</span>
+                        <span className="font-mono-tech text-[12px] font-medium">
+                          {siteProfile.email}
+                        </span>
+                      </span>
+                      {copiedKey === "email" ? (
                         <Check className="h-3.5 w-3.5 text-[#5c7a52]" />
                       ) : (
                         <Copy className="h-3.5 w-3.5 text-[#171717]/45" />
@@ -133,46 +176,11 @@ export function TopNav() {
                       </span>
                       <ExternalLink className="h-3.5 w-3.5 text-[#171717]/45" />
                     </a>
-
-                    <div className="border-t border-dashed border-[#d9cdc0] pt-2.5">
-                      <div className="mb-1.5 text-[11px] font-medium text-[#75706a]">
-                        直接体验在线 Demo
-                      </div>
-                      <div className="grid grid-cols-1 gap-1.5">
-                        <a
-                          href={siteProfile.evalLabUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center justify-between rounded-[9px] bg-[#171717] px-3 py-2 text-[12px] font-medium text-[#f5ece3] transition-colors hover:bg-[#e35342]"
-                        >
-                          <span>跨境电商售后客服 Agent · 攻防剧场</span>
-                          <span className="ml-2 shrink-0">↗</span>
-                        </a>
-                        <a
-                          href={siteProfile.examSprintUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center justify-between rounded-[9px] border border-[#171717]/15 bg-[#fffbf5] px-3 py-2 text-[12px] font-medium text-[#171717] transition-colors hover:border-[#e35342] hover:text-[#e35342]"
-                        >
-                          <span>通用学科考前速成 AI 工作台</span>
-                          <span className="ml-2 shrink-0">↗</span>
-                        </a>
-                        <a
-                          href={siteProfile.lessonDemoUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="flex items-center justify-between rounded-[9px] border border-[#e35342]/35 bg-[#fff6f4] px-3 py-2 text-[12px] font-medium text-[#e35342] transition-colors hover:bg-[#e35342] hover:text-[#fffbf5]"
-                        >
-                          <span>高中英语备课 Agent · 互动教案</span>
-                          <span className="ml-2 shrink-0">↗</span>
-                        </a>
-                      </div>
-                    </div>
                   </div>
 
-                  {copied && (
+                  {copiedKey && (
                     <p className="mt-2 text-center text-[11px] font-medium text-[#5c7a52]">
-                      已复制邮箱至剪贴板
+                      已复制到剪贴板
                     </p>
                   )}
                 </motion.div>

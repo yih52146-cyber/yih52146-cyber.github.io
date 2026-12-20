@@ -11,7 +11,7 @@ export default function WorkPage() {
           全部项目与复盘
         </h1>
         <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-[#b8b0a6]">
-          可按关注方向筛选 4 个完整项目；每个项目都记录了背景问题、关键取舍、实际结果与评测复盘。
+          4 个完整项目，分别记录背景问题、关键取舍、实际结果与评测复盘。
         </p>
       </header>
 

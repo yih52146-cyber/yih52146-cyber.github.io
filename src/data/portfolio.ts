@@ -144,9 +144,10 @@ export const siteProfile = {
   role: "AI 产品经理实习生",
   metaDescription:
     "邵佳慧的通用型 AI 产品经理实习作品集：展示跨境电商售后客服 Agent、新品冷启动审款策略、高中英语备课 Agent 与考前速成 AI 学习工作台。",
-  locationMeta: "周内可到岗 · 可实习 6 个月+ · 山东农业大学（本科大三）",
+  locationMeta: "周内可到岗 · 可实习 6 个月+",
   email: "yihssll@163.com",
   phone: "13355194961",
+  wechat: "Wammhkx99",
   school: "山东农业大学 · 本科在读（2024–2028）",
   githubUrl: "https://github.com/yih52146-cyber",
   evalLabUrl: "https://yih52146-cyber.github.io/ecommerce-agent-eval-lab/",
@@ -877,11 +878,9 @@ export const aboutData = {
   headline: "把模糊的业务痛点，拆解成有边界、可评测、能落地的 AI 产品。",
   quickProfileTitle: "候选人快速档案",
   quickProfile: [
-    { label: "院校", value: "山东农业大学 · 本科在读（2024–2028）" },
     { label: "到岗", value: "周内可到岗 · 可连续实习 6 个月+" },
     { label: "方向", value: "通用 AI 产品 / Agent 评测与策略 / 业务提效" },
-    { label: "交付", value: "200+ 份真实定制教案 · 3 个可在线体验 Demo" },
-    { label: "综合", value: "CET-6 · 普通话二甲 · 辩论队主力三辩与教练" },
+    { label: "交付", value: "3 个可在线体验 Demo · 200+ 份真实业务交付" },
   ],
   methodologyCard: {
     title: "我如何推进一个 AI 项目",

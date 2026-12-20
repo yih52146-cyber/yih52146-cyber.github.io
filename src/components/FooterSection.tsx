@@ -1,14 +1,16 @@
 "use client";
 
-import { ArrowUp, Check, Copy, ExternalLink, Github, Mail, Phone } from "lucide-react";
+import { ArrowUp, Check, Copy, ExternalLink, Github, Mail, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import { siteProfile } from "@/data/portfolio";
 import { SignatureSvg } from "./ArtworkSvgs";
 
-export function FooterSection() {
-  const [copiedKey, setCopiedKey] = useState<"email" | "phone" | null>(null);
+type CopyKey = "phone" | "wechat" | "email" | null;
 
-  const handleCopy = async (text: string, key: "email" | "phone") => {
+export function FooterSection() {
+  const [copiedKey, setCopiedKey] = useState<CopyKey>(null);
+
+  const handleCopy = async (text: string, key: Exclude<CopyKey, null>) => {
     try {
       await navigator.clipboard.writeText(text);
       setCopiedKey(key);
@@ -39,18 +41,21 @@ export function FooterSection() {
             </p>
           </div>
 
-          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:min-w-[290px]">
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:min-w-[310px]">
             <button
               type="button"
-              onClick={() => handleCopy(siteProfile.email, "email")}
+              onClick={() => handleCopy(siteProfile.phone, "phone")}
               className="flex cursor-pointer items-center justify-between gap-4 rounded-[12px] border border-[#e3d8ca] bg-[#fffbf5] px-4 py-2.5 text-[13px] transition-colors hover:border-[#e35342]"
             >
-              <span className="flex items-center gap-2 font-mono-tech font-medium text-[#171717]">
-                <Mail className="h-4 w-4 text-[#e35342]" />
-                {siteProfile.email}
+              <span className="flex items-center gap-2">
+                <Phone className="h-4 w-4 text-[#e35342]" />
+                <span className="text-[11.5px] text-[#75706a]">手机</span>
+                <span className="font-mono-tech font-medium text-[#171717]">
+                  {siteProfile.phone}
+                </span>
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#75706a]">
-                {copiedKey === "email" ? (
+                {copiedKey === "phone" ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-[#5c7a52]" />
                     已复制
@@ -66,15 +71,45 @@ export function FooterSection() {
 
             <button
               type="button"
-              onClick={() => handleCopy(siteProfile.phone, "phone")}
+              onClick={() => handleCopy(siteProfile.wechat, "wechat")}
               className="flex cursor-pointer items-center justify-between gap-4 rounded-[12px] border border-[#e3d8ca] bg-[#fffbf5] px-4 py-2.5 text-[13px] transition-colors hover:border-[#e35342]"
             >
-              <span className="flex items-center gap-2 font-mono-tech font-medium text-[#171717]">
-                <Phone className="h-4 w-4 text-[#e35342]" />
-                {siteProfile.phone}
+              <span className="flex items-center gap-2">
+                <MessageCircle className="h-4 w-4 text-[#5c7a52]" />
+                <span className="text-[11.5px] text-[#75706a]">微信</span>
+                <span className="font-mono-tech font-medium text-[#171717]">
+                  {siteProfile.wechat}
+                </span>
               </span>
               <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#75706a]">
-                {copiedKey === "phone" ? (
+                {copiedKey === "wechat" ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[#5c7a52]" />
+                    已复制
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    复制
+                  </>
+                )}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleCopy(siteProfile.email, "email")}
+              className="flex cursor-pointer items-center justify-between gap-4 rounded-[12px] border border-[#e3d8ca] bg-[#fffbf5] px-4 py-2.5 text-[13px] transition-colors hover:border-[#e35342]"
+            >
+              <span className="flex items-center gap-2">
+                <Mail className="h-4 w-4 text-[#e35342]" />
+                <span className="text-[11.5px] text-[#75706a]">邮箱</span>
+                <span className="font-mono-tech font-medium text-[#171717]">
+                  {siteProfile.email}
+                </span>
+              </span>
+              <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#75706a]">
+                {copiedKey === "email" ? (
                   <>
                     <Check className="h-3.5 w-3.5 text-[#5c7a52]" />
                     已复制
