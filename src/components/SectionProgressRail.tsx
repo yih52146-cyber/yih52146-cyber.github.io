@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 
 const sections = [
-  { id: "hero", label: "开篇" },
-  { id: "values", label: "信条" },
+  { id: "hero", label: "首页" },
   { id: "work", label: "核心项目" },
-  { id: "demos", label: "Demo 墙" },
-  { id: "extensions", label: "延伸实践" },
-  { id: "connect", label: "联系" },
+  { id: "demos", label: "在线 Demo" },
+  { id: "about", label: "关于我" },
+  { id: "connect", label: "联系我" },
 ];
 
 export function SectionProgressRail() {
@@ -61,7 +60,7 @@ export function SectionProgressRail() {
                 }`}
               />
               <span
-                className={`font-mono-tech text-[10px] tracking-wider transition-all ${
+                className={`text-[11px] font-medium tracking-wide transition-all ${
                   isActive
                     ? "translate-x-0 text-[#f5ece3]/90 opacity-100"
                     : "-translate-x-1 text-[#f5ece3]/45 opacity-0 group-hover:translate-x-0 group-hover:opacity-100"

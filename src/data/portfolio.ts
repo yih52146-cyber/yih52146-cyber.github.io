@@ -86,6 +86,7 @@ export interface DemoItem {
   oneLiner: string;
   description: string;
   tag: string;
+  featured?: boolean;
   mediaPath?: string;
   mediaType: "image" | "system-card";
   systemCardLines?: { label: string; value: string }[];
@@ -97,6 +98,19 @@ export interface DemoItem {
   externalLabel?: string;
   githubUrl?: string;
   tiltClass: string;
+}
+
+export interface HeroQuickEntry {
+  id: string;
+  title: string;
+  desc: string;
+  tag: string;
+  accent: string;
+  href: string;
+  modalUrl?: string;
+  modalTitle?: string;
+  externalUrl?: string;
+  actionLabel?: string;
 }
 
 export interface SideQuestItem {
@@ -126,11 +140,11 @@ export const capabilityFilters: { key: CapabilityKey; label: string; desc: strin
 export const siteProfile = {
   name: "邵佳慧",
   englishFirst: "Jiahui",
-  handle: "AI Product Field Notebook",
-  role: "AI Product Manager Intern",
+  handle: "邵佳慧 · 个人作品集",
+  role: "AI 产品经理实习生",
   metaDescription:
-    "邵佳慧的通用型 AI 产品经理实习作品集：融合评测闭环、商业策略 ROI、真实业务交付与开源交互 Demo，周内可到岗，可实习 6 个月+。",
-  locationMeta: "GMT +8:00 · 周内可到岗 · 实习 6 个月+",
+    "邵佳慧的通用型 AI 产品经理实习作品集：展示跨境电商售后客服 Agent、新品冷启动审款策略、高中英语备课 Agent 与考前速成 AI 学习工作台。",
+  locationMeta: "周内可到岗 · 可实习 6 个月+ · 山东农业大学（本科大三）",
   email: "yihssll@163.com",
   phone: "13355194961",
   school: "山东农业大学 · 本科在读（2024–2028）",
@@ -142,16 +156,58 @@ export const siteProfile = {
   lessonDemoUrl: "/demos/p1-lesson-demo.html",
   taglinePrefix: "好的 AI 产品，应该",
   heroCycleWords: [
-    { word: "自然顺手", note: "把复杂能力藏在背后，把顺畅体验留给用户" },
+    { word: "自然顺手", note: "把复杂流程藏在背后，把顺畅体验留给用户" },
     { word: "边界清晰", note: "确定性规则与人工兜底先行，不把底线赌给模型" },
-    { word: "经得起验证", note: "分层防污染评测与回归验证，不靠成功截图上线" },
-    { word: "算得清价值", note: "围绕不对称代价与成本 ROI 做选型和止损" },
+    { word: "经得起验证", note: "分层防污染评测与回归验证，不只看成功截图" },
+    { word: "算得清价值", note: "结合不对称代价与成本 ROI 做选型和止损" },
     { word: "落到真业务", note: "从真实高频痛点出发，跑到用户手里回收反馈" },
   ],
   introBio:
-    "面向通用 AI 产品 / Agent 策略 / 业务提效与体验方向实习。擅长从真实痛点出发拆解边界、搭建可回归的评测闭环，并结合商业 ROI 与用户反馈推动落地。",
-  marqueeClean:
-    "SHAO JIAHUI  ·  AI PRODUCT MANAGER INTERN  ·  EVALUATION & GUARDRAILS  ·  STRATEGY & ROI  ·  PROTOTYPING  ·  OPEN FOR 6M+ INTERNSHIP  ·  ",
+    "关注 AI 产品落地、Agent 评测护栏与业务提效。以下整理了 4 个完整项目与 3 个可直接体验的在线 Demo。",
+  heroQuickEntries: [
+    {
+      id: "quick-p6",
+      title: "跨境电商售后客服 Agent",
+      desc: "假工单红灯拦截 · 手机端攻防剧场",
+      tag: "可交互 Demo",
+      accent: "#e35342",
+      href: "/work/p6-after-sales-eval",
+      modalUrl: "/demos/p6-agent-eval-demo.html",
+      modalTitle: "跨境电商售后客服 Agent · 攻防剧场与护栏压测（离线仿真沙箱）",
+      externalUrl: "https://yih52146-cyber.github.io/ecommerce-agent-eval-lab/",
+      actionLabel: "试玩",
+    },
+    {
+      id: "quick-p3",
+      title: "SHEIN 跨境新品冷启动审款策略",
+      desc: "3× 错杀代价建模 · 非全托管 ROI 3.77×",
+      tag: "竞赛策略",
+      accent: "#d99b08",
+      href: "/work/p3-shein-strategy-competition",
+    },
+    {
+      id: "quick-p1",
+      title: "高中英语个性化备课 Agent",
+      desc: "真实交付 200+ 份 · 单份备课提效 87.5%",
+      tag: "互动教案",
+      accent: "#5c7a52",
+      href: "/work/p1-english-teaching-workflow",
+      modalUrl: "/demos/p1-lesson-demo.html",
+      modalTitle: "高中英语个性化备课 Agent · 3:1 互动网页教案（已脱敏）",
+      externalUrl: "/demos/p1-lesson-demo.html",
+      actionLabel: "预览",
+    },
+    {
+      id: "quick-p2",
+      title: "通用学科考前速成 AI 学习工作台",
+      desc: "828 页资料 28 分钟编译 · 12 题在线试玩",
+      tag: "开源 Demo",
+      accent: "#2754a9",
+      href: "/work/p2-exam-sprint-workbench",
+      externalUrl: "https://yih52146-cyber.github.io/exam-sprint-workbench/",
+      actionLabel: "试玩",
+    },
+  ] as HeroQuickEntry[],
 };
 
 export const coreTenets: CoreTenet[] = [
@@ -713,131 +769,105 @@ export const projects: ProjectCase[] = [
 
 export const cuttingMatDemos: DemoItem[] = [
   {
-    id: "demo-exam-sprint",
-    code: "P2 · LIVE DEMO",
-    name: "Exam Sprint",
-    oneLiner: "考前速成 AI 工作台与开源 Skill",
-    description: "28 分钟编译 828 页 PDF，支持一键遮蔽主动回忆、薄弱置顶与跨 3 门课零改代码复用。",
-    tag: "可在线试玩 12 题",
-    mediaPath: "/assets/p2-exam-sprint.png",
-    mediaType: "image",
-    accent: "cobalt",
-    caseHref: "/work/p2-exam-sprint-workbench",
-    externalUrl: "https://yih52146-cyber.github.io/exam-sprint-workbench/",
-    externalLabel: "打开在线 Demo",
-    githubUrl: "https://github.com/yih52146-cyber/exam-sprint-workbench",
-    tiltClass: "md:-rotate-[1.4deg]",
-  },
-  {
     id: "demo-eval-lab",
-    code: "P6 · LIVE THEATER",
-    name: "Eval Lab",
-    oneLiner: "售后 Agent 攻防剧场与护栏压测台",
+    code: "跨境电商 · 离线仿真沙箱",
+    name: "跨境电商售后客服 Agent",
+    oneLiner: "手机端攻防剧场与假工单护栏压测",
     description:
-      "手机端实战回放 × 抓假工单红灯拦截 × 10 秒人类裁判小测 × 商用 ROI 算账器，零 Key 打开即玩。",
-    tag: "可交互攻防剧场",
+      "基于离线仿真沙箱回放 6 类高危客诉，支持切换三模型对比、一键开关防伪执行护栏与 10 秒人类裁判小测。",
+    tag: "站内直接体验",
+    featured: true,
     mediaPath: "/assets/p6-eval-dashboard.png?v=3",
     mediaType: "image",
     accent: "red",
     caseHref: "/work/p6-after-sales-eval",
     embeddedDemoUrl: "/demos/p6-agent-eval-demo.html",
     embeddedDemoTitle:
-      "P6 电商售后 Agent 攻防剧场 & 护栏压测台（零 Key 离线交互）",
+      "跨境电商售后客服 Agent · 攻防剧场与护栏压测（离线仿真沙箱）",
     externalUrl: "https://yih52146-cyber.github.io/ecommerce-agent-eval-lab/",
     externalLabel: "直接体验攻防剧场",
     githubUrl: "https://github.com/yih52146-cyber/ecommerce-agent-eval-lab",
-    tiltClass: "md:rotate-[1.1deg]",
+    tiltClass: "",
+  },
+  {
+    id: "demo-exam-sprint",
+    code: "开源项目 · 跨学科工具",
+    name: "通用学科考前速成 AI 学习工作台",
+    oneLiner: "主动回忆遮罩与多源真源纠偏",
+    description:
+      "28 分钟将 828 页 PDF 编译为可刷题的离线单页工作台，支持一键遮蔽答案、薄弱项置顶与跨 3 门课零改代码复用（5 名同学试用）。",
+    tag: "12 题在线试玩",
+    mediaPath: "/assets/p2-exam-sprint.png",
+    mediaType: "image",
+    accent: "cobalt",
+    caseHref: "/work/p2-exam-sprint-workbench",
+    externalUrl: "https://yih52146-cyber.github.io/exam-sprint-workbench/",
+    externalLabel: "打开在线试玩",
+    githubUrl: "https://github.com/yih52146-cyber/exam-sprint-workbench",
+    tiltClass: "",
   },
   {
     id: "demo-dual-lesson",
-    code: "P1 · DUAL-END",
-    name: "Teaching Agent",
-    oneLiner: "教师互动教案 + 学生 0 溢出 Word",
-    description: "3:1 CSS Grid 原文与考纲词 1:1 虚线联动，配合可编辑 Word 讲义，已真实交付 200+ 份。",
-    tag: "200+ 份真实交付",
+    code: "真实交付 · 200+ 份",
+    name: "高中英语个性化备课 Agent",
+    oneLiner: "3:1 互动网页教案 + 0 溢出 Word 讲义",
+    description:
+      "结合本地 5 年高考真题词频与规则过滤，实现原文与考纲词 1:1 虚线联动，已在真实教学业务中稳定交付 200+ 份。",
+    tag: "站内预览教案",
     mediaPath: "/assets/p1-lesson-web.png",
     mediaType: "image",
     accent: "mustard",
     caseHref: "/work/p1-english-teaching-workflow",
     embeddedDemoUrl: "/demos/p1-lesson-demo.html",
+    embeddedDemoTitle:
+      "高中英语个性化备课 Agent · 3:1 互动网页教案（已脱敏）",
     externalUrl: "/demos/p1-lesson-demo.html",
-    externalLabel: "直接体验教案 Demo",
-    tiltClass: "md:rotate-[0.9deg]",
-  },
-  {
-    id: "demo-career-os",
-    code: "P5 · SYSTEM FLOW",
-    name: "Career OS",
-    oneLiner: "AI-Native 个人求职与简历定制流",
-    description: "个人高频效率系统：确定性脚本去噪清洗 + 大模型契约生成 + 保护人工意向度与已投递边界。",
-    tag: "个人高频效率系统",
-    mediaType: "system-card",
-    systemCardLines: [
-      { label: "链路", value: "Notion JD → 脚本去噪 → 契约 JSON → 导出 PDF" },
-      { label: "边界", value: "严禁脚本覆盖人工“意向度”与“已投递”状态" },
-      { label: "记录", value: "已归档 3 批 26 份单岗 JD · 定制 11 份矢量 PDF" },
-      { label: "提效", value: "单份定制与控页 45min → 5–10min（自估）" },
-    ],
-    accent: "charcoal",
-    caseHref: "/about",
-    tiltClass: "md:-rotate-[1deg]",
+    externalLabel: "站内预览教案",
+    tiltClass: "",
   },
 ];
 
 export const sideQuests: SideQuestItem[] = [
   {
-    id: "sq-p4",
-    code: "P4 · MULTIMODAL ROI",
-    category: "多模态管线与止损",
-    title: "《看不见的规律》EP01 科普视频生产管线",
-    roleTag: "策划 & 质检门禁",
-    year: "2026",
-    oneLiner: "云端视频 3 并发耗 300 点（测 3 组耗 900 点）且文字易畸变 → 果断止损切换本地渲染。",
-    detail:
-      "用本地代码引擎渲染黑金文献风画面，搭配 Computer Use 操纵 Google Flow 生成拟音卡点，落地 4 项自动化成片质检门禁（字幕安全区、一手原著核查、连续动效、防旧词残留），交付首集《身份死循环》1080P 成片（8 幕 / 22 子镜头）。",
-    metricsLine: "900 点止损复盘 · 4 项质检门禁 0 Error · 1080P 成片交付",
-    mediaPath: "/assets/p4-video-grid.png",
-    accent: "#edbe24",
-  },
-  {
     id: "sq-e1",
-    code: "E1 · BUSINESS LOOP",
-    category: "真实私域与转化",
-    title: "独立英语教学与私域运营（P1 上游业务）",
-    roleTag: "需求诊断 & 交付",
+    code: "独立教学与私域",
+    category: "真实业务闭环",
+    title: "高中/初中英语独立教学与私域转化",
+    roleTag: "需求诊断与交付",
     year: "2024–至今",
     oneLiner: "脱离中介自印考点手册驻点引流，跑通“免费诊断 → 定制交付 → 口碑续费”闭环。",
     detail:
-      "累计带教 15 名重点中学学员，10 名中考样本平均提分约 20 分，单客最长续费 1.5 年；真实备课耗时痛点直接催生了 P1 自动化 Agent 工作流。",
-    metricsLine: "试课转化 100% (15/15) · 客单价 60→150 元/h (+150%)",
+      "累计带教 15 名学员，10 名中考样本平均提分约 20 分，最长续费 1.5 年；备课耗时痛点直接催生了英语备课 Agent。",
+    metricsLine: "试课转化 100% (15/15) · 客单价 60→150 元/h",
     href: "/work/p1-english-teaching-workflow",
-    hrefLabel: "查看 P1 联动卷宗",
+    hrefLabel: "查看对应项目",
     accent: "#e35342",
   },
   {
-    id: "sq-life",
-    code: "LAB · DAILY AI",
-    category: "日常轻量原型",
-    title: "高频生活场景 AI 小实验合集",
-    roleTag: "Creator",
-    year: "2025–2026",
-    oneLiner: "妹妹学习积分兑换页、个人健身规划与打卡网页、碎片化备考播客与检索工作流。",
+    id: "sq-p4",
+    code: "科普视频管线",
+    category: "多模态成本止损",
+    title: "《看不见的规律》EP01 视频生产与质检",
+    roleTag: "策划与质检",
+    year: "2026",
+    oneLiner: "发现云端视频 3 并发耗 300 点（测 3 组耗 900 点）且文字易畸变后，果断切换本地渲染。",
     detail:
-      "保持日常 AI Native 产品直觉：围绕正向激励与低摩擦记录快速搭建可交互原型，不为了炫技而过度工程化。",
-    metricsLine: "儿童正向激励 · 健身热量打卡 · 备考播客流",
-    accent: "#2754a9",
+      "落地 4 项成片质检门禁（字幕安全区、一手原著核查、连续动效、旧词残留扫描），交付首集 1080P 成片（8 幕 / 22 子镜头）。",
+    metricsLine: "900 点止损复盘 · 4 项质检 0 Error",
+    mediaPath: "/assets/p4-video-grid.png",
+    accent: "#d99b08",
   },
   {
     id: "sq-campus",
-    code: "ORG · LEADERSHIP",
-    category: "复合底色与表达",
-    title: "创新创业文创转型 & 院/校级辩论队",
-    roleTag: "负责人 / 主力三辩",
+    code: "校园组织与辩论",
+    category: "协作与表达",
+    title: "创新创业文创转型 & 辩论队三辩",
+    roleTag: "负责人 / 三辩",
     year: "2024–2026",
-    oneLiner: "统筹 20–30 人团队将文创线转型兴趣圈层，营业额提升至此前约 3–4 倍。",
+    oneLiner: "统筹 20–30 人团队将文创产品转型兴趣圈层，营业额提升至此前约 3–4 倍。",
     detail:
-      "同步担任院/校级辩论队主力三辩与教练（获多项校/院级辩论赛事奖项），锤炼了极强的边界辨析、反例拆解与结构化表达习惯。",
-    metricsLine: "20–30 人统筹 · 营业额 3–4× · 逻辑拆解底色",
+      "同时担任院/校级辩论队主力三辩与新人教练（获多项校/院级奖项），养成边界辨析与结构化表达习惯。",
+    metricsLine: "20–30 人统筹 · 营业额 3–4× · 逻辑拆解",
     accent: "#5c7a52",
   },
 ];

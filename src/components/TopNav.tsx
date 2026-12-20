@@ -12,7 +12,7 @@ export function TopNav() {
   const [connectOpen, setConnectOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const isAbout = pathname?.startsWith("/about");
+  const isHome = pathname === "/";
   const isWork = pathname?.startsWith("/work");
 
   const handleCopyEmail = async () => {
@@ -29,17 +29,16 @@ export function TopNav() {
     <header className="relative z-50 w-full px-4 pt-6 pb-3 md:pt-8 md:pb-4">
       <nav
         aria-label="主导航"
-        className="mx-auto flex max-w-[1120px] items-center justify-center gap-7 sm:gap-10"
+        className="mx-auto flex max-w-[1000px] items-center justify-center gap-8 sm:gap-12"
       >
         <Link
           href="/"
           onClick={() => setConnectOpen(false)}
-          aria-label="返回首页"
-          className="group relative flex h-8 w-8 items-center justify-center text-[#f5ece3] transition-transform hover:scale-110"
+          className="group relative flex items-center gap-2 text-[15px] font-semibold text-[#f5ece3] transition-colors hover:text-[#e35342]"
         >
-          <svg viewBox="0 0 32 32" className="h-6 w-6" fill="none">
-            <circle cx="11.5" cy="12" r="1.8" fill="currentColor" />
-            <circle cx="20.5" cy="12" r="1.8" fill="currentColor" />
+          <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden="true">
+            <circle cx="11.5" cy="12" r="1.9" fill="currentColor" />
+            <circle cx="20.5" cy="12" r="1.9" fill="currentColor" />
             <path
               d="M9.5 18.5C12.2 22.8 19.8 22.8 22.5 18.5"
               stroke="currentColor"
@@ -47,76 +46,62 @@ export function TopNav() {
               strokeLinecap="round"
             />
           </svg>
-        </Link>
-
-        <Link
-          href="/about"
-          onClick={() => setConnectOpen(false)}
-          className="font-hand relative text-[21px] leading-none text-[#f5ece3] transition-colors hover:text-[#e35342]"
-        >
-          about
-          {isAbout && (
-            <svg viewBox="0 0 70 10" className="absolute -bottom-2 left-0 h-2.5 w-full" fill="none">
-              <path d="M2 6C20 2 46 2 68 7" stroke="#e35342" strokeWidth="2.6" strokeLinecap="round" />
-            </svg>
+          <span>首页</span>
+          {isHome && (
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-1.5 left-0 right-0 h-[2.5px] rounded-full bg-[#e35342]"
+            />
           )}
         </Link>
 
         <Link
           href="/work"
           onClick={() => setConnectOpen(false)}
-          className="font-hand relative text-[21px] leading-none text-[#f5ece3] transition-colors hover:text-[#e35342]"
+          className="relative text-[15px] font-semibold text-[#f5ece3] transition-colors hover:text-[#e35342]"
         >
-          Work
+          全部项目
           {isWork && (
-            <svg viewBox="0 0 70 10" className="absolute -bottom-2 left-0 h-2.5 w-full" fill="none">
-              <path d="M2 7C22 2 48 2 68 6" stroke="#e35342" strokeWidth="2.6" strokeLinecap="round" />
-            </svg>
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-1.5 left-0 right-0 h-[2.5px] rounded-full bg-[#e35342]"
+            />
           )}
         </Link>
 
-        {/* Connect 互动展开触发器 */}
         <div className="relative">
           <button
             type="button"
             onClick={() => setConnectOpen((prev) => !prev)}
             aria-expanded={connectOpen}
-            className="font-hand relative cursor-pointer text-[21px] leading-none text-[#f5ece3] transition-colors hover:text-[#e35342]"
+            className={`relative cursor-pointer rounded-full border px-4 py-1 text-[14px] font-semibold transition-colors ${
+              connectOpen
+                ? "border-[#e35342] bg-[#e35342] text-[#fffbf5]"
+                : "border-[#f5ece3]/35 bg-[#1e1e1e] text-[#f5ece3] hover:border-[#e35342] hover:text-[#e35342]"
+            }`}
           >
-            Connect
-            <AnimatePresence>
-              {connectOpen && (
-                <motion.span
-                  initial={{ opacity: 0, scale: 0.7 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.7 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 20 }}
-                  className="pointer-events-none absolute -inset-x-3 -inset-y-2"
-                >
-                  <svg viewBox="0 0 96 42" className="h-full w-full" fill="none">
-                    <ellipse cx="48" cy="21" rx="43" ry="17" stroke="#f5ece3" strokeWidth="1.8" />
-                    <path d="M35 2L32 -3M48 1V-5M61 2L64 -3" stroke="#e35342" strokeWidth="2.2" strokeLinecap="round" />
-                  </svg>
-                </motion.span>
-              )}
-            </AnimatePresence>
+            联系我
           </button>
 
           <AnimatePresence>
             {connectOpen && (
               <>
-                <div className="fixed inset-0 z-40" onClick={() => setConnectOpen(false)} aria-hidden="true" />
+                <div
+                  className="fixed inset-0 z-40"
+                  onClick={() => setConnectOpen(false)}
+                  aria-hidden="true"
+                />
                 <motion.div
-                  initial={{ opacity: 0, y: -8, rotate: -1, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
+                  initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -6, scale: 0.96 }}
                   transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                  className="absolute right-0 top-10 z-50 w-[292px] rounded-[16px] border border-[#171717]/15 bg-[#f5ece3] p-4 text-[#171717]"
+                  className="absolute right-0 top-11 z-50 w-[310px] rounded-[16px] border border-[#171717]/15 bg-[#f5ece3] p-4 text-[#171717]"
                   style={{ boxShadow: "var(--shadow-card)" }}
                 >
-                  <div className="font-mono-tech mb-2.5 flex items-center justify-between text-[10px] tracking-wider text-[#e35342] uppercase">
-                    <span>CONTACT &amp; DEMOS</span>
-                    <span>6M+ INTERN</span>
+                  <div className="mb-2.5 flex items-center justify-between text-[11px] font-semibold text-[#e35342]">
+                    <span>联系与在线 Demo</span>
+                    <span className="font-mono-tech text-[#75706a]">可实习 6 个月+</span>
                   </div>
 
                   <div className="space-y-2 text-[13px]">
@@ -144,48 +129,49 @@ export function TopNav() {
                     >
                       <span className="flex items-center gap-2 font-medium">
                         <Github className="h-3.5 w-3.5" />
-                        GitHub · yih52146-cyber
+                        GitHub 主页
                       </span>
                       <ExternalLink className="h-3.5 w-3.5 text-[#171717]/45" />
                     </a>
 
-                    <div className="border-t border-dashed border-[#d9cdc0] pt-2">
-                      <div className="font-mono-tech mb-1.5 text-[10px] text-[#75706a]">
-                        3 个可点击在线 Demo
+                    <div className="border-t border-dashed border-[#d9cdc0] pt-2.5">
+                      <div className="mb-1.5 text-[11px] font-medium text-[#75706a]">
+                        直接体验在线 Demo
                       </div>
                       <div className="grid grid-cols-1 gap-1.5">
                         <a
                           href={siteProfile.evalLabUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-between rounded-[9px] bg-[#171717] px-3 py-2 font-mono-tech text-[11px] text-[#f5ece3] transition-colors hover:bg-[#e35342]"
+                          className="flex items-center justify-between rounded-[9px] bg-[#171717] px-3 py-2 text-[12px] font-medium text-[#f5ece3] transition-colors hover:bg-[#e35342]"
                         >
-                          <span>P6 零 Key 在线评测看板</span>
-                          <span>↗</span>
+                          <span>跨境电商售后客服 Agent · 攻防剧场</span>
+                          <span className="ml-2 shrink-0">↗</span>
                         </a>
                         <a
                           href={siteProfile.examSprintUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-between rounded-[9px] border border-[#171717]/15 bg-[#fffbf5] px-3 py-2 font-mono-tech text-[11px] text-[#171717] transition-colors hover:border-[#e35342] hover:text-[#e35342]"
+                          className="flex items-center justify-between rounded-[9px] border border-[#171717]/15 bg-[#fffbf5] px-3 py-2 text-[12px] font-medium text-[#171717] transition-colors hover:border-[#e35342] hover:text-[#e35342]"
                         >
-                          <span>P2 考前速成工作台（12 题）</span>
-                          <span>↗</span>
+                          <span>通用学科考前速成 AI 工作台</span>
+                          <span className="ml-2 shrink-0">↗</span>
                         </a>
                         <a
                           href={siteProfile.lessonDemoUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center justify-between rounded-[9px] border border-[#e35342]/35 bg-[#fff6f4] px-3 py-2 font-mono-tech text-[11px] text-[#e35342] transition-colors hover:bg-[#e35342] hover:text-[#fffbf5]"
+                          className="flex items-center justify-between rounded-[9px] border border-[#e35342]/35 bg-[#fff6f4] px-3 py-2 text-[12px] font-medium text-[#e35342] transition-colors hover:bg-[#e35342] hover:text-[#fffbf5]"
                         >
-                          <span>P1 互动网页教案（已脱敏）</span>
-                          <span>↗</span>
+                          <span>高中英语备课 Agent · 互动教案</span>
+                          <span className="ml-2 shrink-0">↗</span>
                         </a>
                       </div>
                     </div>
                   </div>
+
                   {copied && (
-                    <p className="mt-2 text-center font-mono-tech text-[11px] text-[#5c7a52]">
+                    <p className="mt-2 text-center text-[11px] font-medium text-[#5c7a52]">
                       已复制邮箱至剪贴板
                     </p>
                   )}

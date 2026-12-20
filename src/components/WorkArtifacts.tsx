@@ -28,9 +28,9 @@ function CrtArtifact({ project }: { project: ProjectCase }) {
             <div className="rounded-[18px] bg-[#1b1a19] p-3.5 shadow-inner sm:p-4">
               {/* 朱红 CRT 屏幕 */}
               <div className="jz-crt-scanlines relative overflow-hidden rounded-[12px] bg-[#e35342] p-5 text-[#fffbf5] shadow-[inset_0_0_24px_rgba(23,23,23,0.28)] sm:p-6">
-                <div className="font-mono-tech flex items-center justify-between text-[10px] tracking-widest opacity-90">
-                  <span>{project.idCode} · EVAL LAB</span>
-                  <span>SANDBOX PASS</span>
+                <div className="font-mono-tech flex items-center justify-between text-[10px] tracking-wider opacity-90">
+                  <span>跨境电商售后客服 Agent</span>
+                  <span>离线仿真沙箱</span>
                 </div>
 
                 <h3 className="mt-3 text-[22px] font-bold leading-tight sm:text-[26px]">
@@ -89,8 +89,8 @@ function CrtArtifact({ project }: { project: ProjectCase }) {
         </p>
 
         <div className="mt-5">
-          <div className="font-mono-tech mb-2 text-[10px] tracking-widest text-[#a69f97] uppercase">
-            Notable Work
+          <div className="mb-2 text-[11px] font-semibold tracking-wide text-[#a69f97]">
+            核心工作内容
           </div>
           <ul className="space-y-1.5 font-hand text-[19px] text-[#e35342]">
             {project.notableWork.map((item) => (
@@ -141,8 +141,8 @@ function HangTagArtifact({ project }: { project: ProjectCase }) {
         </p>
 
         <div className="mt-5">
-          <div className="font-mono-tech mb-2 text-[10px] tracking-widest text-[#a69f97] uppercase">
-            Notable Work
+          <div className="mb-2 text-[11px] font-semibold tracking-wide text-[#a69f97]">
+            核心工作内容
           </div>
           <ul className="space-y-1.5 font-hand text-[19px] text-[#e35342]">
             {project.notableWork.map((item) => (
@@ -358,8 +358,8 @@ function TearTicketArtifact({ project }: { project: ProjectCase }) {
             <div className="jz-barcode h-5 w-full rounded-[2px] opacity-85" />
           </motion.button>
         </div>
-        <p className="font-mono-tech mt-2.5 text-[10px] text-[#8f8880]">
-          ↳ 彩蛋提示：点击右侧米白副券，体验物理撕票动作并解锁 E1 真实转化数据
+        <p className="mt-2.5 text-[11px] text-[#8f8880]">
+          点击右侧副券可查看对应教学业务的真实转化数据
         </p>
       </div>
 
@@ -374,8 +374,8 @@ function TearTicketArtifact({ project }: { project: ProjectCase }) {
         </p>
 
         <div className="mt-5">
-          <div className="font-mono-tech mb-2 text-[10px] tracking-widest text-[#a69f97] uppercase">
-            Notable Work
+          <div className="mb-2 text-[11px] font-semibold tracking-wide text-[#a69f97]">
+            核心工作内容
           </div>
           <ul className="space-y-1.5 font-hand text-[19px] text-[#e35342]">
             {project.notableWork.map((item) => (
@@ -412,7 +412,7 @@ export function WorkArtifacts() {
           3 件真实打磨的核心作品
         </h2>
         <p className="mt-2 max-w-xl text-[14px] leading-relaxed text-[#b8b0a6]">
-          每一件实体物件都对应一套通用 AI 产品经理硬通货能力：评测护栏、商业 ROI 策略、以及真实交付闭环。点击任意物件翻开完整「Why / How / Scope / Eval」纸本卷宗。
+          以下 3 个代表项目分别记录了我在电商售后 Agent 评测、新品冷启动策略与真实教学工作流中的落地过程，点击卡片可查看完整背景与复盘。
         </p>
       </div>
 
@@ -427,7 +427,7 @@ export function WorkArtifacts() {
           href="/work"
           className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#f5ece3]/25 bg-[#1e1e1e] px-5 py-2.5 text-[12px] text-[#f5ece3] transition-colors hover:border-[#e35342] hover:text-[#e35342]"
         >
-          查看全部 4 份深度卷宗与能力视角筛选
+          查看全部 4 个完整项目（含考前速成工作台）
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
