@@ -427,7 +427,7 @@ export function WorkArtifacts() {
           href="/work"
           className="font-mono-tech inline-flex items-center gap-2 rounded-full border border-[#f5ece3]/25 bg-[#1e1e1e] px-5 py-2.5 text-[12px] text-[#f5ece3] transition-colors hover:border-[#e35342] hover:text-[#e35342]"
         >
-          查看全部 4 个完整项目（含考前速成工作台）
+          查看全部 5 个完整项目（含考前速成工作台与 AIGC 短片管线）
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

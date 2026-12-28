@@ -32,7 +32,7 @@ function DemoCard({
       }`}
       style={{ boxShadow: "var(--shadow-card)" }}
     >
-      {/* 真实可运行界面截图 */}
+      {/* 真实可运行界面截图 / 视频播放器 */}
       <div
         className={`relative w-full overflow-hidden bg-[#141821] ${
           featured
@@ -40,15 +40,26 @@ function DemoCard({
             : "aspect-[16/10] border-b border-[#e5dfd5]"
         }`}
       >
-        {demo.mediaPath && (
-          <img
-            src={demo.mediaPath}
-            alt={`${demo.name} — ${demo.oneLiner}`}
-            className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+        {demo.mediaType === "video" && demo.videoPath ? (
+          <video
+            controls
+            playsInline
+            preload="metadata"
+            poster={demo.videoPosterPath}
+            src={demo.videoPath}
+            className="h-full w-full bg-black object-cover"
           />
+        ) : (
+          demo.mediaPath && (
+            <img
+              src={demo.mediaPath}
+              alt={`${demo.name} — ${demo.oneLiner}`}
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          )
         )}
         <span
-          className="absolute bottom-2.5 right-2.5 rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-[#fffbf5] shadow-md"
+          className="pointer-events-none absolute top-2.5 right-2.5 rounded-full px-2.5 py-1 text-[10.5px] font-semibold text-[#fffbf5] shadow-md"
           style={{ backgroundColor: accentColorMap[demo.accent] }}
         >
           {demo.tag}
@@ -122,8 +133,11 @@ export function CuttingMatDemos() {
     externalUrl?: string;
   } | null>(null);
 
-  const featuredDemo = cuttingMatDemos.find((d) => d.featured) ?? cuttingMatDemos[0];
-  const secondaryDemos = cuttingMatDemos.filter((d) => d.id !== featuredDemo.id);
+  const featuredDemo = cuttingMatDemos.find((d) => d.id === "demo-eval-lab") ?? cuttingMatDemos[0];
+  const videoDemo = cuttingMatDemos.find((d) => d.mediaType === "video");
+  const secondaryDemos = cuttingMatDemos.filter(
+    (d) => d.id !== featuredDemo.id && d.id !== videoDemo?.id
+  );
 
   const handleOpenModal = (demo: DemoItem) => {
     if (!demo.embeddedDemoUrl) return;
@@ -141,10 +155,10 @@ export function CuttingMatDemos() {
           在线体验
         </span>
         <h2 className="font-display mt-1.5 text-[30px] font-bold tracking-tight text-[#f5ece3] sm:text-[38px]">
-          3 个真实可交互的 AI Demo
+          4 个真实可体验的 AI 作品与 Demo
         </h2>
         <p className="mt-2 max-w-xl text-[14px] text-[#b8b0a6]">
-          只保留真正可以打开点击体验的项目界面，支持站内弹窗或新窗口直接使用。
+          只保留真正可以打开点击体验或在线播放的项目成果，支持站内弹窗与视频直播。
         </p>
       </div>
 
@@ -169,10 +183,18 @@ export function CuttingMatDemos() {
               />
             ))}
           </div>
+
+          {videoDemo && (
+            <DemoCard
+              demo={videoDemo}
+              featured
+              onOpenModal={handleOpenModal}
+            />
+          )}
         </div>
 
         <div className="mt-6 border-t border-[#f5ece3]/15 pt-3.5 text-center text-[11.5px] text-[#f5ece3]/60">
-          说明：电商售后客服 Agent 为离线仿真沙箱回放（非线上生产流量），高中英语互动教案已做校名脱敏处理。
+          说明：电商售后客服 Agent 为离线仿真沙箱回放（非线上生产流量），高中英语互动教案已做校名脱敏处理，迎新短片为个人 AIGC 多模态管线作品。
         </div>
       </div>
 

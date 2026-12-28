@@ -132,8 +132,8 @@ export default async function ProjectDetailPage({
             )}
           </header>
 
-          {/* 2. 真实视觉成果 / 数据图表 / 实时内嵌 Demo */}
-          {(project.mediaPath || project.embeddedDemoUrl || project.usesCustomChart === "p3-shein") && (
+          {/* 2. 真实视觉成果 / 数据图表 / 实时内嵌 Demo / 视频直播 */}
+          {(project.videoPath || project.mediaPath || project.embeddedDemoUrl || project.usesCustomChart === "p3-shein") && (
             <section className="mb-14">
               <div className="font-mono-tech mb-3 text-[11px] tracking-wider text-[#75706a] uppercase">
                 PRODUCT ARTIFACT &amp; EVIDENCE · 实证预览
@@ -141,6 +141,49 @@ export default async function ProjectDetailPage({
 
               {project.usesCustomChart === "p3-shein" ? (
                 <P3StrategyChartSvg />
+              ) : project.videoPath ? (
+                <div className="space-y-4">
+                  <div className="overflow-hidden rounded-[16px] border border-[#d9cdc0] bg-[#141312] shadow-md">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5ece3]/12 bg-[#171717] px-4 py-2.5">
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex items-center gap-1" aria-hidden="true">
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#e35342]" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#edbe24]" />
+                          <span className="h-2.5 w-2.5 rounded-full bg-[#5c7a52]" />
+                        </span>
+                        <span className="font-mono-tech text-[11px] text-[#f5ece3]/85">
+                          {project.title} · 网页直播版（720p · 42s · 有声）
+                        </span>
+                      </div>
+                      <span className="font-mono-tech text-[11px] text-[#f5d565]">
+                        8fps 拍三 · 12% 喷砂质感
+                      </span>
+                    </div>
+                    <video
+                      controls
+                      playsInline
+                      preload="metadata"
+                      poster={project.videoPosterPath}
+                      src={project.videoPath}
+                      className="aspect-video w-full bg-black"
+                    />
+                  </div>
+
+                  {project.secondaryMediaPath && (
+                    <figure className="overflow-hidden rounded-[16px] border border-[#e3dcd2] bg-[#ffffff]">
+                      <img
+                        src={project.secondaryMediaPath}
+                        alt={project.secondaryMediaCaption ?? project.title}
+                        className="w-full object-cover object-top"
+                      />
+                      {project.secondaryMediaCaption && (
+                        <figcaption className="border-t border-[#ece6dd] px-4 py-2.5 text-[12px] text-[#66615b]">
+                          {project.secondaryMediaCaption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  )}
+                </div>
               ) : project.embeddedDemoUrl ? (
                 <div className="space-y-4">
                   {/* 实时可滚轮交互的真实教案 iframe 视窗 */}

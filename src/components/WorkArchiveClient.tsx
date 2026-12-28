@@ -8,13 +8,17 @@ import { projects } from "@/data/portfolio";
 export function WorkArchiveClient() {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-      {projects.map((project, i) => (
+      {projects.map((project, i) => {
+        const isOddLast = projects.length % 2 === 1 && i === projects.length - 1;
+        return (
         <motion.article
           key={project.slug}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.05, duration: 0.35 }}
-          className="group flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#e3dcd2] bg-[#f5ece3] text-[#171717]"
+          className={`group flex flex-col justify-between overflow-hidden rounded-[22px] border border-[#e3dcd2] bg-[#f5ece3] text-[#171717] ${
+            isOddLast ? "md:col-span-2" : ""
+          }`}
           style={{ boxShadow: "var(--shadow-card)" }}
         >
           <div>
@@ -73,7 +77,8 @@ export function WorkArchiveClient() {
             )}
           </div>
         </motion.article>
-      ))}
+        );
+      })}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-export type ArtifactStyle = "crt" | "tag" | "ticket" | "notebook";
+export type ArtifactStyle = "crt" | "tag" | "ticket" | "notebook" | "film";
 export type CapabilityKey = "all" | "eval" | "strategy" | "delivery" | "prototype";
 
 export interface HowColumn {
@@ -54,6 +54,8 @@ export interface ProjectCase {
   embeddedDemoUrl?: string;
   embeddedDemoTitle?: string;
   githubUrl?: string;
+  videoPath?: string;
+  videoPosterPath?: string;
   mediaPath?: string;
   mediaCaption?: string;
   secondaryMediaPath?: string;
@@ -88,7 +90,9 @@ export interface DemoItem {
   tag: string;
   featured?: boolean;
   mediaPath?: string;
-  mediaType: "image" | "system-card";
+  videoPath?: string;
+  videoPosterPath?: string;
+  mediaType: "image" | "video" | "system-card";
   systemCardLines?: { label: string; value: string }[];
   accent: "red" | "cobalt" | "charcoal" | "mustard";
   caseHref?: string;
@@ -130,7 +134,7 @@ export interface SideQuestItem {
 }
 
 export const capabilityFilters: { key: CapabilityKey; label: string; desc: string }[] = [
-  { key: "all", label: "全部视角", desc: "完整展示 4 大核心项目" },
+  { key: "all", label: "全部视角", desc: "完整展示 5 大核心项目" },
   { key: "eval", label: "Agent 与评测", desc: "护栏、防幻觉与评估闭环" },
   { key: "strategy", label: "商业策略与 ROI", desc: "代价建模、归因与止损" },
   { key: "delivery", label: "业务落地与提效", desc: "真实需求与人机协同交付" },
@@ -164,7 +168,7 @@ export const siteProfile = {
     { word: "落到真业务", note: "从真实高频痛点出发，跑到用户手里回收反馈" },
   ],
   introBio:
-    "关注 AI 产品落地、Agent 评测护栏与业务提效。以下整理了 4 个完整项目与 3 个可直接体验的在线 Demo。",
+    "关注 AI 产品落地、Agent 评测护栏与业务提效。以下整理了 5 个完整项目、3 个可交互 Demo 与 1 支可在线播放的 AIGC 短片。",
   heroQuickEntries: [
     {
       id: "quick-p6",
@@ -766,6 +770,127 @@ export const projects: ProjectCase[] = [
     secondaryMediaPath: "/assets/p2-exam-svg.jpg",
     secondaryMediaCaption: "C 类识图考点内联原图 + 结构化步骤拆解 + 右侧口诀双栏对照",
   },
+  {
+    slug: "p7-sheep-2027-aigc-film",
+    idCode: "P7",
+    shortName: "Full Circle",
+    artifactStyle: "film",
+    capabilities: ["strategy", "delivery", "prototype"],
+    natureBadge: "AIGC 多模态短片管线 · 42s 成片",
+    honestNote: "个人 AIGC 多模态管线作品（无线上播放量/投放数据），实耗 50/56 点，5/5 首轮一次出片",
+    code: "50/56 CREDITS • 5/5 FIRST-PASS • 8FPS ON 3S",
+    title: "《圆 · 2027 丁未迎新》AIGC 短片生产管线",
+    oneLiner: "锚点门禁 × 56点紧预算控本 × 0积分修滑步",
+    subtitle: "用静态首帧拦截、全档位比价与 Remotion 后期视差工程，跑通可复用的五幕节气短片生产管线",
+    role: "独立策划 · 视觉门禁 · 工作流搭建",
+    period: "2026.12",
+    takeaway: "先在 0 成本静态层锁死角色与光界，再拿定量帧差修掉 AI 滑步，不拿点数硬赌。",
+    notableWork: [
+      "3 条静态锚点门禁拦下第 5 幕废图",
+      "Veo 3.1 Lite 比价省 58.3% 点数",
+      "8fps 拍三 + 12% 喷砂层掩蔽闪烁",
+      "108px 跟拍摇镜 + 14 组花瓣视差",
+    ],
+    anchorTags: [
+      "AIGC 视觉锚点门禁",
+      "56点紧预算控本",
+      "定量滑步诊断",
+      "0 积分视差修复",
+      "8fps 拍三合成",
+    ],
+    summary:
+      "在仅剩 56 个 Google Flow 点数的紧预算约束下，通过 3 条静态首帧硬门禁拦截第 5 幕羊角断层缺陷、全档位比价选中性价比更高的 Veo 3.1 - Lite（10 点/条，较默认模型省 58.3%），按「1 幕冒烟 → 4 幕零重试串行批跑」达成 5/5 首轮可用率（实耗 50 点余 6 点）。审片发现原地踏步滑步后，用 Python 帧差定量定位异常区间，在 Remotion 中通过黄金窗口裁切、108px 跟拍摇镜与 14 组前景花瓣/蒲公英视差层 0 积分修复，配合 8fps 拍三 + 12% 喷砂噪点与 95.7 BPM 节拍对齐，交付 42s 1080P 成片。",
+    metrics: [
+      { label: "首轮可用率", value: "5/5 (100%)", hint: "实耗 50/56 点（余 6 点）" },
+      { label: "模型比价省点数", value: "-58.3%", hint: "10 点 vs 默认 24 点/条" },
+      { label: "拍三合成规格", value: "1080P · 42s", hint: "8fps 拍三 + 12% 喷砂" },
+      { label: "滑步修复成本", value: "0 积分", hint: "裁窗 + 摇镜 + 14 组视差" },
+    ],
+    why: {
+      background:
+        "多幕 AI 贺岁短片需串联冬至、春分、夏至、秋分、迎新 5 个截然不同的场景，既要保证主角形象与画风不漂移，又面临仅剩 56 点可用额度、几乎没有重抽容错的现实约束。",
+      beforeTag: "直接文生视频 / 默认模型盲跑",
+      before:
+        "默认模型 Omni 1.2 Flash（720p · 8s）需 24 点/条，5 幕需要 120 点远超余额；且直接生成极易出现跨镜画风失控、羊角成长断层以及 AI 行走原地踏步滑步。",
+      afterTag: "锚点门禁 + 比价批跑 + 后期修滑步",
+      after:
+        "静态阶段拦截第 5 幕缺陷，比价选 Veo 3.1 - Lite（10 点/条）以 1 幕冒烟带动 4 幕零重试批跑；再用帧差诊断配合 Remotion 跟拍视差与 8fps 拍三定格统一质感并 0 积分消除滑步。",
+    },
+    how: [
+      {
+        step: "01",
+        title: "静态锚点 3 条硬门禁",
+        isCoreDecision: true,
+        cards: ["16:9 无字 + 左暗右暖喷砂质感", "拦截第 5 幕羊角未盛放缺陷"],
+      },
+      {
+        step: "02",
+        title: "全档位比价与冒烟批跑",
+        cards: ["10 点 vs 24 点（省 58.3%）", "tasks.json 串行 + run_log.csv 记账"],
+      },
+      {
+        step: "03",
+        title: "Python 帧差定量诊断",
+        cards: ["春分腿部 29.1 vs 背景 4.2", "锁定冬至 6.0–7.8s 突变抬脚"],
+      },
+      {
+        step: "04",
+        title: "0 积分跟拍视差修复",
+        cards: ["黄金窗口裁切 + 108px 左摇镜", "14 组柔焦花瓣/绒毛前景视差"],
+      },
+      {
+        step: "05",
+        title: "拍三抽帧与节拍合片",
+        cards: ["FFmpeg 8fps 拍三 + 全 I 帧编码", "95.7 BPM 对齐 5 组几何圆转场"],
+      },
+    ],
+    scope: [
+      {
+        index: "01",
+        title: "前置锚点验收与 56 点紧预算比价",
+        methodology: "把试错消灭在 0 视频点数的静态层与开跑前的价格表里",
+        description:
+          "在进入视频生成前，用 3 条标准逐张验收 5 张首帧，及时拦下第 5 幕“沿用秋分大角、未开梅花”的断层图并替换为高清满角盛放版；提交前普查全部模型与分辨率单价，锁定性价比最高的 Veo 3.1 - Lite（10 点/条）。",
+        highlight:
+          "落地结果：1 幕冒烟验收后串行跑完 4 幕（0 重试、0 额外放大扣点），实耗 50/56 点、首轮可用率 100%。",
+      },
+      {
+        index: "02",
+        title: "定量定位 Foot-Sliding 滑步并 0 积分修复",
+        methodology: "点数不足时，用后期工程建立运动参考系替代盲目重抽",
+        description:
+          "通过 Python 帧差脚本量化每幕腿部与背景运动差异：切掉冬至末段突然抬脚（18.3 vs 2.0）与夏至末段锦鲤原地摆尾；对滑步最明显的春分（29.1 vs 4.2）截前 4.5s 黄金段并叠加 108px 向左跟拍摇镜与 14 组前景花瓣/蒲公英视差。",
+        highlight:
+          "落地结果：0 积分消除原地踏步观感，同时跳过第 5 幕开头 1.0s 微挪并用 0.875x 慢放延长结尾回眸微笑。",
+      },
+      {
+        index: "03",
+        title: "8fps 拍三风格化与几何「圆」转场母题",
+        methodology: "用可控的统一视觉层焊合 AI 素材并遮蔽微闪烁",
+        description:
+          "使用 FFmpeg 将 5 段 720p 原片转为 1080P 全 I 帧 8fps 拍三定格片，顶层叠加每 3 帧切换相位的 12% SVG 喷砂噪点层与暖橘晕影；实测配乐 95.7 BPM 后将 5 组几何圆转场对齐 3 帧倍数切点，以汤圆白圆放大铺屏收尾。",
+        highlight:
+          "落地结果：交付 42.0s 1080P 高清成片与 720p 网页直播版，沉淀可换锚点复用的 tasks.json + Remotion 管线。",
+      },
+    ],
+    evaluation: {
+      metricsEval:
+        "基于 run_log.csv 核验总消耗（50/56 点）、首轮可用率（5/5 = 100%）、单条耗时（55.2s–157.7s）及滑步前后帧差与成片 1080P/24fps/42.0s 参数。",
+      badcaseAttribution:
+        "定位并解决 3 类典型问题：第 5 幕静态锚点断层、春分/冬至原地踏步滑步、以及 Remotion 分数倍速 seek 触发 B 帧报错（通过全 I 帧重编码根治）。",
+      regressionVerify:
+        "修复滑步后针对 180 / 280 / 540 / 912 关键帧抽检，确认冬至稳踩雪坑、春分视差无黑边不遮脸、迎新回眸微笑完整无黑帧。",
+      humanBoundary:
+        "审美把关、羊角递进拦截、56 点预算取舍、滑步诊断方向与节拍落点均由人工拍板。",
+      objectiveCredit:
+        "坦诚说明：本项目为个人 AIGC 多模态管线作品（无线上播放量/商业投放数据）；Remotion / FFmpeg / Python 脚本由 AI Coding Agent 辅助编写，本人主导视觉锚点门禁、成本比价与 0 积分修复方案。",
+    },
+    videoPath: "/assets/p7-sheep-2027-web.mp4",
+    videoPosterPath: "/assets/p7-sheep-2027-cover.png",
+    secondaryMediaPath: "/assets/p7-sheep-2027-showcase.png",
+    secondaryMediaCaption:
+      "上排：5 张前置验收的无字纯净首帧（羊角五阶段清晰递进）；下排：Remotion 几何「圆」转场与标题落版实拍帧",
+  },
 ];
 
 export const cuttingMatDemos: DemoItem[] = [
@@ -826,6 +951,22 @@ export const cuttingMatDemos: DemoItem[] = [
     externalLabel: "站内预览教案",
     tiltClass: "",
   },
+  {
+    id: "demo-sheep-2027",
+    code: "AIGC 多模态 · 42s 原创短片",
+    name: "《圆 · 2027 丁未迎新》短片管线",
+    oneLiner: "5/5 首轮出片 · 实耗 50/56 点 · 8fps 拍三定格",
+    description:
+      "从 5 张无字锚点拦截、56 点紧预算比价（省 58.3%）到 Python 帧差修滑步与 Remotion 几何「圆」转场合片，支持站内直接播放。",
+    tag: "站内播放成片",
+    featured: true,
+    mediaType: "video",
+    videoPath: "/assets/p7-sheep-2027-web.mp4",
+    videoPosterPath: "/assets/p7-sheep-2027-cover.png",
+    accent: "red",
+    caseHref: "/work/p7-sheep-2027-aigc-film",
+    tiltClass: "",
+  },
 ];
 
 export const sideQuests: SideQuestItem[] = [
@@ -880,7 +1021,7 @@ export const aboutData = {
   quickProfile: [
     { label: "到岗", value: "周内可到岗 · 可连续实习 6 个月+" },
     { label: "方向", value: "通用 AI 产品 / Agent 评测与策略 / 业务提效" },
-    { label: "交付", value: "3 个可在线体验 Demo · 200+ 份真实业务交付" },
+    { label: "交付", value: "3 个在线 Demo · 1 支 42s AIGC 短片 · 200+ 份真实交付" },
   ],
   methodologyCard: {
     title: "我如何推进一个 AI 项目",
@@ -963,8 +1104,8 @@ export const aboutData = {
   timeline: [
     {
       period: "2026.12",
-      title: "P6 电商售后 Agent 评测闭环 & P3 SHEIN 创新挑战赛",
-      desc: "完成 60 例防污染沙箱、异源双裁判校准与三模型盲测；同步完成跨境冷启动不对称代价策略与 6 步自动门禁验证。",
+      title: "P6 电商售后 Agent、P3 SHEIN 竞赛 & P7 迎新 AIGC 短片",
+      desc: "完成 60 例防污染沙箱与异源双裁判校准、跨境冷启动不对称代价策略；并交付 50/56 点紧预算、5/5 首轮可用、0 积分修滑步的 42s 1080P AIGC 短片管线。",
     },
     {
       period: "2026.11 – 12",
